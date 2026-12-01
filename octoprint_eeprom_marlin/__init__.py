@@ -7,6 +7,8 @@ import json
 # Originally by Anderson Silva, development taken over by Charlie Powell in September 2020
 # Vast majority of the work here is by Charlie Powell, for full details see the git history.
 from copy import deepcopy
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _pkg_version
 
 import flask
 import octoprint.plugin
@@ -14,18 +16,13 @@ from octoprint.access import ADMIN_GROUP, READONLY_GROUP, USER_GROUP
 from octoprint.access.permissions import Permissions
 from octoprint.util.version import is_octoprint_compatible
 
-from octoprint_eeprom_marlin import (
-    _version,
-    api,
-    backup,
-    contributors,
-    data,
-    parser,
-    settings,
-)
+from octoprint_eeprom_marlin import api, backup, contributors, data, parser, settings
 
-__version__ = _version.get_versions()["version"]
-del _version
+# Version lives in setup.py; read it back from the package metadata.
+try:
+    __version__ = _pkg_version("Marlin-EEPROM-editor")
+except PackageNotFoundError:
+    __version__ = "0.0.0+unknown"
 
 
 class EEPROMMarlinPlugin(

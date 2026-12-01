@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
 
-import versioneer
-
 ########################################################################################################################
 
 # The plugin's identifier, has to be unique
@@ -15,9 +13,7 @@ plugin_package = "octoprint_eeprom_marlin"  # DO NOT CHANGE IN PRODUCTION
 plugin_name = "Marlin EEPROM editor"  # DO NOT CHANGE IN PRODUCTION - use internal data
 
 # The plugin's version. Can be overwritten within OctoPrint's internal data via __plugin_version__ in the plugin module
-plugin_version = versioneer.get_version()
-
-plugin_cmdclass = versioneer.get_cmdclass()
+plugin_version = "4.0.0.9.dev5"
 
 # The plugin's description. Can be overwritten within OctoPrint's internal data via __plugin_description__ in the plugin
 # module
@@ -92,7 +88,6 @@ setup_parameters = octoprint_setuptools.create_plugin_setup_parameters(
     additional_packages=plugin_addtional_packages,
     ignored_packages=plugin_ignored_packages,
     additional_data=plugin_additional_data,
-    cmdclass=plugin_cmdclass,
 )
 
 if len(additional_setup_parameters):

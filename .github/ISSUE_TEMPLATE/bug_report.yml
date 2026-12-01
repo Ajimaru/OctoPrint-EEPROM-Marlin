@@ -1,0 +1,88 @@
+name: Bug report
+description: Something is not working as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in the fields below —
+        version numbers and logs are what make a bug reproducible.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the EEPROM tab …
+        2. …
+        3. See error
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      description: See *Settings* → *Plugin Manager*.
+    validations:
+      required: true
+
+  - type: input
+    id: octoprint-version
+    attributes:
+      label: OctoPrint version
+    validations:
+      required: true
+
+  - type: input
+    id: firmware
+    attributes:
+      label: Printer firmware
+      description: Marlin version and printer model.
+      placeholder: "e.g. Marlin 2.1.2.5 on an Ender 3 V2"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        Please send `M503` to your printer and copy the full response from OctoPrint's
+        terminal. Also open `/api/plugin/eeprom_marlin` on your OctoPrint install and
+        copy the response. Both show at which stage the bug happens.
+
+  - type: textarea
+    id: m503
+    attributes:
+      label: M503 response
+      render: gcode
+    validations:
+      required: true
+
+  - type: textarea
+    id: api-response
+    attributes:
+      label: API response
+      render: json
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      description: |
+        Relevant part of `octoprint.log` (logger `octoprint.plugins.eeprom_marlin`), and the
+        browser console for UI problems. This is inserted as code, so no backticks needed.
+      render: shell
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Screenshots, the full `octoprint.log`, …
