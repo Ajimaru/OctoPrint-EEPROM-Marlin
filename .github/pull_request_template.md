@@ -1,19 +1,23 @@
-<!-- Thank you for your contribution! To help me review this PR, please fill out the template below
-     as accurately as possible. If this template is not filled out the pull request may be closed
-     Thank you for your cooperation!
--->
+## What does this change?
 
-#### What does this PR do and why is it necessary?
+<!-- A short description of the change. If a linked issue already covers it, just link it. -->
 
-#### How was it tested? How can it be tested by the reviewer?
+Closes #
 
-#### Relevant issues/discussion (if any)
+## Type of change
 
-#### Please make sure your PR ticks all the boxes below:
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Documentation
+- [ ] Refactoring / maintenance
+- [ ] CI
 
-- [ ] If your changes are large or otherwise disruptive: You have discussed these changes by opening an issue first
-- [ ] Your PR targets the `devel` branch (No PRs to master please!)
-- [ ] If your changes include stylesheets: You have modified the SCSS source (**Not the compiled CSS**)
-- [ ] You have run the existing unit tests against your plugin and nothing broke
-- [ ] You have read the [Contribution Guidelines](https://github.com/cp2004/OctoPrint-EEPROM-Marlin/blob/master/CONTRIBUTING.md)
-- [ ] You have added yourself to the contributors section :) (see `supporters-contributors.py`)
+## How was it tested?
+
+<!-- Which OctoPrint version, which printer and firmware, and what you checked. -->
+
+## Checklist
+
+- [ ] Existing settings keep working, or the change explains what users need to do
+- [ ] README updated, if the change affects it
+- [ ] Stylesheet changes are made in the SCSS source, not the compiled CSS
