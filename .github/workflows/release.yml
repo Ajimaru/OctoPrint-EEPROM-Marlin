@@ -95,7 +95,7 @@ jobs:
             echo "Creating temporary tag: $TAG_NAME"
             git tag "$TAG_NAME"
           fi
-          echo "tag_name=$TAG_NAME" >> $GITHUB_OUTPUT
+          echo "tag_name=$TAG_NAME" >> "$GITHUB_OUTPUT"
 
       - name: 🚀 Create release and upload asset
         uses: softprops/action-gh-release@v2
