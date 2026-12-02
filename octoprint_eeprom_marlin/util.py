@@ -14,7 +14,7 @@ def build_backup_name():
 def construct_command(data, name) -> list:
     # Check for switched command
     for value in data["params"].values():
-        if type(value) == dict:
+        if type(value) is dict:
             return construct_command_switched(data, name)
 
     # Otherwise, we have a regular command:
@@ -50,11 +50,9 @@ def construct_command_switched(data, name) -> list:
         if value is None:
             continue
 
-        if type(value) == dict:
+        if type(value) is dict:
             result.append(
-                _construct_command_from_params(
-                    name, f"{data['command']} {param}", value
-                )
+                _construct_command_from_params(name, f"{data['command']} {param}", value)
             )
         else:
             # Check the command type, and map boolean back to 0/1
@@ -104,7 +102,7 @@ except ImportError:
         # OctoPrint<=1.4.0
         from slugify import Slugify  # noqa
 
-    _UNICODE_VARIATIONS = re.compile("[\uFE00-\uFE0F]", re.U)
+    _UNICODE_VARIATIONS = re.compile("[\ufe00-\ufe0f]", re.U)
     _SLUGIFIES = {}
 
     def sanitize(text, safe_chars="-_.", demoji=True):

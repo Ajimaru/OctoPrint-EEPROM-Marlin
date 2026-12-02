@@ -1,6 +1,7 @@
 """
 Contains the default settings for the plugin, to extract them from the main plugin class
 """
+
 __license__ = "GNU Affero General Public License http://www.gnu.org/licenses/agpl.html"
 __copyright__ = (
     "Copyright (C) 2020 Charlie Powell - Released under terms of the AGPLv3 License"

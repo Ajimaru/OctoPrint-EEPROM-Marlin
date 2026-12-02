@@ -65,7 +65,9 @@ class Parser:
         data_structure = data.ALL_DATA_STRUCTURE[command_name]
         params_spec = copy.deepcopy(data_structure["params"])
         if "switches" in data_structure:
-            params_spec.update({sw: {"type": "switch"} for sw in data_structure["switches"]})
+            params_spec.update(
+                {sw: {"type": "switch"} for sw in data_structure["switches"]}
+            )
 
         # Parse all key-value pairs like X80.0 Y80.0 etc.
         parameters = {}
@@ -131,7 +133,6 @@ class Parser:
             "command": command,
             "params": parameters,
         }
-
 
     @staticmethod
     def is_marlin(name):

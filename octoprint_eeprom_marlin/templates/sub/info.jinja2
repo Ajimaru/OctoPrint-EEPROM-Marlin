@@ -58,12 +58,14 @@
                 <tr>
                     <td>
                         <!-- ko if: link -->
-                        <a data-bind="attr: {href: link }" target="_blank"><i class="fas fa-info-circle text-info"></i></a>
+                        <a data-bind="attr: {href: link }"
+                           target="_blank"><i class="fas fa-info-circle text-info"></i></a>
                         <!-- /ko -->
                     </td>
                     <td data-bind="text: cap"></td>
                     <td>
-                        <i class="fa fa-fw" data-bind="css: {'fa-check text-success': val, 'fa-times text-error': !val}"></i>
+                        <i class="fa fa-fw"
+                           data-bind="css: {'fa-check text-success': val, 'fa-times text-error': !val}"></i>
                         <span data-bind="text: val ? 'True' : 'False'"></span>
                     </td>
                 </tr>
