@@ -1,6 +1,7 @@
 """
 Handles backing up, saving, loading, restoring and more related to the backups
 """
+
 __license__ = "GNU Affero General Public License http://www.gnu.org/licenses/agpl.html"
 __copyright__ = (
     "Copyright (C) 2020 Charlie Powell - Released under terms of the AGPLv3 License"
@@ -236,7 +237,7 @@ class BackupHandler:
         :return:
         """
         files = []
-        for (_path, _dirnames, filenames) in os.walk(
+        for _path, _dirnames, filenames in os.walk(
             os.path.join(self._data_folder, BACKUPS_PATH)
         ):
             valids = []
@@ -282,7 +283,7 @@ class MetaData:
 
     def get_backup_time(self, name):
         """
-        Grabs the time for a specifed backup
+        Grabs the time for a specified backup
         :param name: backup filename
         :return: str: timestamp of backup
         """

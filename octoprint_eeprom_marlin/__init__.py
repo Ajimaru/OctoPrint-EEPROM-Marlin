@@ -51,7 +51,7 @@ class EEPROMMarlinPlugin(
     def initialize(self):
         # Initialise is called when all injections are complete
         # Means we can add our own things that depend on previous injected properties
-        self._logger.debug("Starting up EEPROM editor, intialising modules...")
+        self._logger.debug("Starting up EEPROM editor, initialising modules...")
 
         # Data models
         self._firmware_info = data.FirmwareInfo()

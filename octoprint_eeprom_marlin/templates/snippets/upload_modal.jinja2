@@ -1,6 +1,13 @@
-<div id="eepromUploadBackupModal" class="modal hide fade" tabindex="-1" role="dialog" aria-hidden="true">
+<div id="eepromUploadBackupModal"
+     class="modal hide fade"
+     tabindex="-1"
+     role="dialog"
+     aria-hidden="true">
     <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        <button type="button"
+                class="close"
+                data-dismiss="modal"
+                aria-hidden="true">×</button>
         <h3>Upload a backup</h3>
     </div>
     <div class="modal-body">
@@ -10,18 +17,16 @@
         </div>
         <form class="form-horizontal" onsubmit="return false;">
             <div class="control-group">
-                <label class="control-label">{{ _('Backup file') }}</label>
+                <label class="control-label">{{ _("Backup file") }}</label>
                 <div class="controls">
                     <label for="plugin_eeprom_marlin_backup_upload" class="btn">
                         <i class="fa fa-cloud-upload"></i> {{ _("Select File") }}
                     </label>
-                    <input
-                            data-bind="enable: enable_buttons, event: { change: onBackupUpload }"
-                            id="plugin_eeprom_marlin_backup_upload"
-                            type="file"
-                            name="file"
-                            accept=".json"
-                    >
+                    <input data-bind="enable: enable_buttons, event: { change: onBackupUpload }"
+                           id="plugin_eeprom_marlin_backup_upload"
+                           type="file"
+                           name="file"
+                           accept=".json">
                     <p class="help-block" data-bind="text: backup_upload_name"></p>
                 </div>
             </div>
@@ -29,6 +34,7 @@
     </div>
     <div class="modal-footer">
         <button class="btn" data-dismiss="modal" aria-hidden="true">Close</button>
-        <button class="btn btn-primary" data-bind="click: restore_from_upload, enable: enable_buttons">{{ _('Upload & restore') }}</button>
+        <button class="btn btn-primary"
+                data-bind="click: restore_from_upload, enable: enable_buttons">{{ _("Upload & restore") }}</button>
     </div>
 </div>

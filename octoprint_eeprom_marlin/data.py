@@ -136,9 +136,7 @@ ALL_DATA_STRUCTURE = {
     },
     "filament": {
         "command": "M200",
-        "params": {
-            "D": {"type": "float2", "label": "Filament Diameter", "units": "mm"}
-        },
+        "params": {"D": {"type": "float2", "label": "Filament Diameter", "units": "mm"}},
         "switches": ["T"],
         "name": "Filament Settings",
         "link": "https://marlinfw.org/docs/gcode/M200.html",
@@ -304,7 +302,7 @@ ALL_DATA_STRUCTURE = {
         "name": "Backlash Compensation",
         "link": "https://marlinfw.org/docs/gcode/M425.html",
     },
-   "input_shaping": {
+    "input_shaping": {
         "command": "M593",
         "params": {
             "F": {"type": "float2", "label": "Damping Frequency", "units": "Hz"},
@@ -478,7 +476,7 @@ class MultipleData:
 
 class EEPROMData:
     """
-    Holds recieved EEPROM data
+    Holds received EEPROM data
     """
 
     def __init__(self, plugin):
@@ -530,9 +528,9 @@ class EEPROMData:
             )
             return
 
-        if type(data_class) == MultipleData:
+        if type(data_class) is MultipleData:
             for param, value in data["params"].items():
-                if type(value) == dict:
+                if type(value) is dict:
                     data_class.set_data_for_switch(param, value)
                 else:
                     data_class.set_data_no_switch({param: value})
@@ -550,7 +548,7 @@ class EEPROMData:
             )
             return
 
-        if type(data_class) == MultipleData:
+        if type(data_class) is MultipleData:
             # Work out which parameter is the switch
             params = data["params"].keys()
             switches = list({p[0] for p in params}.intersection(data_class.switches))
@@ -579,11 +577,12 @@ class EEPROMData:
                 data_class.set_data_for_switch(switch_key, data["params"])
 
                 # Optional: debug logging for visibility
-                self.plugin._logger.debug(f"Parsed switch '{switch_key}' for {data['command']}: {data['params']}")
+                self.plugin._logger.debug(
+                    f"Parsed switch '{switch_key}' for {data['command']}: {data['params']}"
+                )
 
         else:
             data_class.params_from_dict(data["params"])
-
 
     def to_dict(self):
         # Wraps all the data up to send it to the UI
