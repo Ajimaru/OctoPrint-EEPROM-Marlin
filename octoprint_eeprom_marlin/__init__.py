@@ -310,7 +310,7 @@ __plugin_description__ = """
 __plugin_author__ = "Ajimaru, based on work of Totti, Charlie Powell and Anderson Silva"
 __plugin_license__ = "AGPLv3"
 __plugin_url__ = "https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin"
-__plugin_pythoncompat__ = ">=3.7,<4"
+__plugin_pythoncompat__ = ">=3.9,<3.16"
 __plugin_version__ = __version__
 
 
