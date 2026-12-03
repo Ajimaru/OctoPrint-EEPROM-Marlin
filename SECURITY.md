@@ -18,8 +18,9 @@ How the Marlin EEPROM Editor handles printer settings:
   stores them with `M500`; a factory reset sends `M502` followed by `M500`. Both
   only run while the printer is connected and not printing.
 - **Backups.** Backups are stored as JSON files in the plugin's data folder and
-  can be downloaded by users with *Read EEPROM*. Uploaded backups are validated
-  before they are restored.
+  can be downloaded by users with *Read EEPROM*. Backup names that point outside
+  that folder are rejected. Uploaded backups are validated before they are
+  restored.
 - **No network access, no credentials.** The plugin only talks to the printer
   through OctoPrint's connection.
 

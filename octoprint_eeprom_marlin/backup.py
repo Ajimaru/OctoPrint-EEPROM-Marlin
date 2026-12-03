@@ -194,8 +194,16 @@ class BackupHandler:
         Joins backup name to the intended storage location
         :param name:
         :return:
+        :raises BackupMissingError if the name points outside the backup folder.
         """
-        return os.path.join(self._data_folder, BACKUPS_PATH, f"{name}.json")
+        folder = os.path.realpath(os.path.join(self._data_folder, BACKUPS_PATH))
+        try:
+            path = os.path.realpath(os.path.join(folder, f"{name}.json"))
+        except ValueError:
+            path = None
+        if path is None or os.path.dirname(path) != folder:
+            raise BackupMissingError(f"Invalid backup name {name!r}")
+        return path
 
     def _validate_metadata(self, data):
         """
