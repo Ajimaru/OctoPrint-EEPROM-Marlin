@@ -1,0 +1,118 @@
+# Development Guide
+
+How the Marlin EEPROM Editor is built and how to work on it. Function-level documentation
+generated from the docstrings and JSDoc comments is on the [Code Reference][code-reference]
+page.
+
+## Setup
+
+```bash
+git clone https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin.git
+cd OctoPrint-EEPROM-Marlin
+python -m venv .venv && source .venv/bin/activate
+pip install "OctoPrint>=1.11" pytest pre-commit
+pip install --no-build-isolation -e .   # setup.py needs OctoPrint's setuptools
+pre-commit install
+
+pytest
+pre-commit run --all-files
+```
+
+CI runs the tests on OctoPrint 1.x and 2.x with every supported Python version (3.9–3.15).
+The bundled virtual printer emulates a Marlin EEPROM, so the editor can be tried without
+hardware: enable the virtual printer, connect to `VIRTUAL` and open the tab.
+
+## Project layout
+
+| Path                                          | Responsibility                                                          |
+| --------------------------------------------- | ----------------------------------------------------------------------- |
+| `octoprint_eeprom_marlin/__init__.py`         | Plugin: hooks, permissions, settings, push messages, backup download.    |
+| `octoprint_eeprom_marlin/api.py`              | SimpleAPI commands: load, save, reset, backup, restore, delete, upload.  |
+| `octoprint_eeprom_marlin/parser.py`           | Parses the firmware's EEPROM and statistics lines.                       |
+| `octoprint_eeprom_marlin/data.py`             | EEPROM sections and their fields, firmware info and statistics.          |
+| `octoprint_eeprom_marlin/backup.py`           | Backup files and their metadata in the plugin's data folder.             |
+| `octoprint_eeprom_marlin/util.py`             | Builds G-code from edited values, converts backup data.                  |
+| `octoprint_eeprom_marlin/settings.py`         | Default settings.                                                        |
+| `octoprint_eeprom_marlin/contributors.py`     | Contributor list shown in the settings dialog.                           |
+| `octoprint_eeprom_marlin/static/js/`          | View model of the editor tab.                                            |
+| `octoprint_eeprom_marlin/templates/`          | Tab, settings, overlays (not connected, not Marlin, locked) and backup views. |
+| `tests/`                                      | pytest suite: parser, data model, backups; sample `M503` outputs.        |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph OctoPrint
+        comm["Serial communication"]
+    end
+    subgraph Plugin
+        hooks["Hooks<br/>firmware_info · firmware_capability<br/>gcode sending · gcode received"]
+        parser["parser.py"]
+        model["data.py<br/>EEPROM · firmware info · stats"]
+        api["api.py<br/>SimpleAPI"]
+        backup["backup.py"]
+    end
+    vm["Editor tab"]
+    comm --> hooks
+    hooks -- "M501/M503 answer lines" --> parser --> model
+    model -- "push: load" --> vm
+    vm -- "commands" --> api
+    api -- "G-code + M500" --> comm
+    api <--> backup
+```
+
+- **Firmware detection:** `octoprint.comm.protocol.firmware.info` tells whether the printer runs
+  Marlin; on connect the plugin sends `M503` (or `M501`) and optionally `M78`.
+- **Collecting:** `octoprint.comm.protocol.gcode.sending` notices `M501`/`M503` and switches
+  collection on; `octoprint.comm.protocol.gcode.received` feeds every line to the parser until
+  the answer is complete, then pushes the result.
+- **Capabilities:** `octoprint.comm.protocol.firmware.capabilities` records the reported
+  capabilities for the Firmware Info page.
+- **Saving:** `util.construct_command` turns each changed section into its G-code (for example
+  `M92`, `M203`, `M201`, `M301`), followed by `M500`.
+- **Debugging without a printer:** the `@EEPROM_DEBUG` and `@EEPROM_STATS_DEBUG` commands
+  switch collection on manually, so a test file with recorded firmware output can be sent
+  through the parser.
+
+## API
+
+SimpleAPI under `/api/plugin/eeprom_marlin`; requests need an authenticated session or API key.
+
+| Command          | Fields        | Description                                                          |
+| ---------------- | ------------- | -------------------------------------------------------------------- |
+| `load`           | —             | Read the EEPROM (`M503` or `M501`, plus `M78` if enabled).           |
+| `save`           | `eeprom_data` | Send the changed sections and `M500`.                                |
+| `reset`          | —             | `M502`, `M500`, then read the EEPROM again.                          |
+| `backup`         | optional name | Store the current values as a backup.                                |
+| `restore`        | `name`        | Write a backup to the printer (`409` if the printer is not ready).   |
+| `delete`         | `name`        | Delete a backup.                                                     |
+| `upload_restore` | `data`        | Validate an uploaded backup and write it to the printer.             |
+
+`GET /api/plugin/eeprom_marlin` returns firmware info, statistics, EEPROM values and the backup
+list. `GET /plugin/eeprom_marlin/download/<name>` downloads a backup as JSON (Read EEPROM
+permission).
+
+Push messages (`onDataUpdaterPluginMessage`, plugin id `eeprom_marlin`) carry
+`{"type": ..., "data": ...}` with the types `load`, `locked` and `unlocked`.
+
+## Releases
+
+The version is set statically in `setup.py`. Pushing a tag that matches it runs `release.yaml`,
+which builds wheel, sdist and the plugin zip and creates a draft release; publish it by hand.
+Tags with `a`, `b`, `rc` or `dev` become pre-releases.
+
+## Documentation and wiki sync
+
+`docs/` is the source of this wiki: every `docs/*.md` file is a wiki page and the filename is
+the page name. The `wiki-sync` workflow copies them to the wiki on every push to the release
+or the development branch that touches the docs, the screenshots or the code, and regenerates
+the [Code Reference][code-reference] from the docstrings. Edits made directly in the wiki are
+overwritten by the next sync; change the file under `docs/` instead, and link another page as
+`Page.md`: the sync turns that into a wiki link. `Home`, `_Sidebar` and `_Footer` live only
+in the wiki. Preview the generated pages locally with:
+
+```bash
+python .github/scripts/build_wiki.py /tmp/wiki-preview
+```
+
+[code-reference]: https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/wiki/Code-Reference
