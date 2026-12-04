@@ -29,7 +29,6 @@ class EEPROMMarlinPlugin(
     octoprint.plugin.StartupPlugin,
     octoprint.plugin.AssetPlugin,
     octoprint.plugin.TemplatePlugin,
-    octoprint.plugin.WizardPlugin,
     octoprint.plugin.SettingsPlugin,
     octoprint.plugin.SimpleApiPlugin,
     octoprint.plugin.BlueprintPlugin,
@@ -77,9 +76,6 @@ class EEPROMMarlinPlugin(
             css_assets += ["css/fontawesome5_stripped.css"]
 
         return {"js": ["js/eeprom_marlin.js"], "css": css_assets}
-
-    def is_wizard_required(self):
-        return False
 
     def get_template_configs(self):
         return [
