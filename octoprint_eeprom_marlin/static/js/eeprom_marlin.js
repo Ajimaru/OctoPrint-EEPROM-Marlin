@@ -1,9 +1,19 @@
 /**
+ * View model of the Marlin EEPROM editor tab: load, edit, save and back up EEPROM values.
+ *
  * Plugin was Created by Salandora on 27.07.2015, Modified by Anderson Silva on 20.08.2017, Contribution of CyberDracula on 15.08.2017.
  * Full maintenance of plugin since 09.2020 (September) by Charlie Powell
  * This file no longer contains any work of previous contributors as of version 3.0
  */
 
+/**
+ * Create the observables of one EEPROM section plus a `visible` flag that is true once
+ * any of its values is set.
+ *
+ * @param {string[]} params - Parameter letters of the section, e.g. `X`, `Y`, `Z`, `E`.
+ * @param {string[]} [switches] - Parameters that hold lists instead of single values.
+ * @returns {Object} Observables by parameter, and `visible`.
+ */
 function create_eeprom_observables(params, switches) {
     var result = {};
 
@@ -46,6 +56,11 @@ function create_eeprom_observables(params, switches) {
 }
 
 $(function () {
+    /**
+     * View model behind the EEPROM editor tab.
+     *
+     * @param {Array} parameters - Injected printer state, settings, login state and access view models.
+     */
     function EEPROMMarlinViewModel(parameters) {
         var self = this;
 
@@ -54,6 +69,7 @@ $(function () {
         self.loginState = parameters[2];
         self.access = parameters[3];
 
+        /** Observables of every supported EEPROM section. */
         self.eeprom = (function () {
             var eeprom = {};
 
@@ -134,6 +150,11 @@ $(function () {
             return eeprom;
         })();
 
+        /**
+         * Copy EEPROM values from a server message into the observables.
+         *
+         * @param {Object} data - Message with an `eeprom` object.
+         */
         self.eeprom_from_json = function (data) {
             // loops through response and assigns values to observables
             for (let key in data.eeprom) {
@@ -193,6 +214,11 @@ $(function () {
             self.unsaved(false);
         };
 
+        /**
+         * Collect the edited values for saving.
+         *
+         * @returns {Object[]} One entry per EEPROM section.
+         */
         self.eeprom_to_json = function () {
             // loops through eeprom data, to create a JSON object to POST
             const eeprom = [];
@@ -216,6 +242,7 @@ $(function () {
             return eeprom;
         };
 
+        /** Firmware name, version and capabilities for the Firmware Info page. */
         self.info = (function () {
             var info = {};
 
@@ -226,6 +253,11 @@ $(function () {
             return info;
         })();
 
+        /**
+         * Fill the Firmware Info page from a server message.
+         *
+         * @param {Object} data - Message with an `info` object.
+         */
         self.info_from_json = function (data) {
             self.info.additional([]);
             for (let additional in data.info.additional) {
@@ -259,6 +291,7 @@ $(function () {
             self.printer_locked(data.info.locked);
         };
 
+        /** Printer statistics from `M78`, when enabled. */
         self.stats = (function () {
             var stats = {};
 
@@ -272,6 +305,11 @@ $(function () {
             return stats;
         })();
 
+        /**
+         * Fill the printer statistics.
+         *
+         * @param {Object} data - Statistics from the server.
+         */
         self.stats_from_json = function (data) {
             self.stats.prints(data.prints);
             self.stats.finished(data.finished);
@@ -337,6 +375,7 @@ $(function () {
             );
         });
 
+        /** Mark the form as changed once the initial load is done. */
         self.edited = function () {
             if (!self.initialLoad() && !self.loading()) {
                 self.unsaved(true);
@@ -346,11 +385,13 @@ $(function () {
         self.backup_open = ko.observable(false);
 
         // Button bindings
+        /** Ask the printer for its EEPROM values (`M503`, or `M501` if configured). */
         self.load_eeprom = function () {
             self.loading(true);
             OctoPrint.simpleApiCommand("eeprom_marlin", "load");
         };
 
+        /** Send the edited values to the printer and store them with `M500`. */
         self.save_eeprom = function () {
             self.saving(true);
             OctoPrint.simpleApiCommand("eeprom_marlin", "save", {
@@ -361,6 +402,7 @@ $(function () {
             });
         };
 
+        /** Reset the EEPROM to factory defaults after confirmation. */
         self.reset_eeprom = function () {
             showConfirmationDialog(
                 "This will reset the EEPROM settings to factory defaults",
@@ -373,6 +415,7 @@ $(function () {
             );
         };
 
+        /** Switch between the editor and the backup list. */
         self.toggle_backup = function () {
             if ($("#eeprom_tab_backup").hasClass("in")) {
                 // backup open, close it
@@ -387,10 +430,18 @@ $(function () {
             }
         };
 
+        /**
+         * @param {Object[]} data - Backup list from the server.
+         */
         self.backups_from_response = function (data) {
             self.backups(data);
         };
 
+        /**
+         * Delete a backup.
+         *
+         * @param {string} name - Backup name.
+         */
         self.delete_backup = function (name) {
             OctoPrint.simpleApiCommand("eeprom_marlin", "delete", {
                 name: name
@@ -411,6 +462,7 @@ $(function () {
 
         self.backup_name = ko.observable();
 
+        /** Create a backup; asks for a name first when custom names are enabled. */
         self.new_backup = function () {
             if (self.settingsViewModel.settings.plugins.eeprom_marlin.custom_name()) {
                 // Trigger modal with custom name
@@ -424,6 +476,7 @@ $(function () {
             $("#eepromBackupNameInput").focus();
         });
 
+        /** Send the backup command, with the custom name if one was entered. */
         self.create_backup = function () {
             $("#eepromBackupNameModal").modal("hide");
 
@@ -458,6 +511,11 @@ $(function () {
             );
         };
 
+        /**
+         * Restore a backup: the server writes its values to the printer and stores them with `M500`.
+         *
+         * @param {string} name - Backup name.
+         */
         self.restore_backup = function (name) {
             OctoPrint.simpleApiCommand("eeprom_marlin", "restore", {
                 name: name
@@ -483,10 +541,17 @@ $(function () {
             });
         };
 
+        /**
+         * Show the name of the backup file picked for upload.
+         *
+         * @param {Object} data - Knockout binding context.
+         * @param {Event} event - Change event of the file input.
+         */
         self.onBackupUpload = function (data, event) {
             self.backup_upload_name(event.target.files[0].name);
         };
 
+        /** Read the uploaded backup file and restore it to the printer. */
         self.restore_from_upload = function () {
             var fileInput = document.getElementById("plugin_eeprom_marlin_backup_upload");
             var files = fileInput.files;
@@ -502,6 +567,11 @@ $(function () {
             fr.onload = recievedText;
             fr.readAsText(file);
 
+            /**
+             * Parse the uploaded backup and send it to the server.
+             *
+             * @param {ProgressEvent} e - FileReader load event.
+             */
             function recievedText(e) {
                 let lines = e.target.result;
                 var json_data = JSON.parse(lines);
@@ -532,6 +602,12 @@ $(function () {
         };
 
         // DataUpdater
+        /**
+         * OctoPrint callback: apply loaded EEPROM data and the printer lock state.
+         *
+         * @param {string} plugin - Sending plugin's identifier.
+         * @param {Object} data - Message of type `load`, `locked` or `unlocked`.
+         */
         self.onDataUpdaterPluginMessage = function (plugin, data) {
             if (plugin !== "eeprom_marlin") {
                 return;
@@ -572,6 +648,10 @@ $(function () {
         };
 
         // Utilities
+        /**
+         * @param {string} str - Text.
+         * @returns {string} Text with every word capitalised.
+         */
         function capitaliseWords(str) {
             return str.replace(/\w\S*/g, function (txt) {
                 return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
@@ -591,6 +671,13 @@ $(function () {
     });
 });
 
+/**
+ * Comparator for `stableSort`: returns -1 when `a` sorts before `b`, 0 otherwise.
+ *
+ * @param {*} a - First value.
+ * @param {*} b - Second value.
+ * @returns {number} -1 or 0.
+ */
 function ascendingComparator(a, b) {
     if (b > a) {
         return -1;
@@ -601,6 +688,13 @@ function ascendingComparator(a, b) {
     return 0;
 }
 
+/**
+ * Sort a copy of an array; ties keep their original order.
+ *
+ * @param {Array} array - Items.
+ * @param {Function} comparator - Compare function.
+ * @returns {Array} Sorted copy.
+ */
 function stableSort(array, comparator) {
     const stabilizedThis = array.map((el, index) => [el, index]);
     stabilizedThis.sort((a, b) => {
@@ -670,6 +764,10 @@ const KNOWN_CAPABILITIES = {
     // "MEATPACK": "",
 };
 
+/**
+ * @param {string} cap - Firmware capability name.
+ * @returns {string} Link to the Marlin documentation, or an empty string.
+ */
 function link_for_cap(cap) {
     if (KNOWN_CAPABILITIES[cap]) {
         return KNOWN_CAPABILITIES[cap];
