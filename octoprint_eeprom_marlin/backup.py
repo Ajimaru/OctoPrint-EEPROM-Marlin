@@ -61,9 +61,9 @@ class BackupHandler:
             # Try read from disk
             self.get_backups(quick=False)
             self._logger.info("Backup metadata initialised")
-        except MetadataMissingError as e:
-            self._logger.exception(e)
-            self._logger.warning("Metadata was missing, re-creating")
+        except MetadataMissingError:
+            # Expected on the first start and after the backup folder was cleared.
+            self._logger.info("No backup metadata yet, creating it")
             self.get_backups(scan=True)
         except MetadataInvalidError as e:
             self._logger.exception(e)

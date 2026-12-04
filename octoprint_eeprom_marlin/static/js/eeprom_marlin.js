@@ -676,14 +676,14 @@ $(function () {
  *
  * @param {*} a - First value.
  * @param {*} b - Second value.
- * @returns {number} -1 or 0.
+ * @returns {number} -1, 0 or 1.
  */
 function ascendingComparator(a, b) {
     if (b > a) {
         return -1;
     }
     if (b < a) {
-        return 0;
+        return 1;
     }
     return 0;
 }

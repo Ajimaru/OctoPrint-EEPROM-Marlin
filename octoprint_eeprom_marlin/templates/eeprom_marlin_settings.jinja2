@@ -42,11 +42,6 @@
         </div>
     </form>
 
-    <p>Enjoying the plugin? <strong>Support it's development!</strong> I work on all of my plugins in my spare time, if you think this was worth it please consider supporting my work below:</p>
-
-    <a class="btn btn-success"
-       href="https://github.com/sponsors/cp2004/"
-       target="_blank"><i class="fa fa-heart" aria-hidden="true"></i> Support the plugin</a>
     <button class="btn btn-primary"
             data-toggle="modal"
             data-target="#EEPROMContributorModal">View Contributors</button>
@@ -55,10 +50,10 @@
     <div>
         <hr>
         <p>
-            Marlin EEPROM Editor by <a href="https://github.com/cp2004" target="_blank">Charlie Powell</a> | <i class="fa fa-tag text-success"></i> Version {{ plugin_eeprom_marlin_version }} - <a href="https://github.com/cp2004/OctoPrint-EEPROM-Marlin/releases"
-                                                                                                                                                                                                    target="_blank">Release Notes</a>
+            Marlin EEPROM Editor, based on the plugin by <a href="https://github.com/cp2004" target="_blank">Charlie Powell</a> | <i class="fa fa-tag text-success"></i> Version {{ plugin_eeprom_marlin_version }} - <a href="https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/releases"
+                                                                                                                                                                                                                         target="_blank">Release Notes</a>
         </p>
     </div>
-    <!-- Sponsors & Contributor modals -->
+    <!-- Contributor modal -->
     {% include "contributors.jinja2" %}
 {% endautoescape %}
