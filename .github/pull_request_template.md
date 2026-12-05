@@ -17,3 +17,4 @@
 ## Checklist
 
 - [ ] Reading (`M501`/`M503`) or saving (`M500`) changed: tested on a real Marlin printer
+- [ ] New UI strings translated (de)

@@ -11,7 +11,7 @@
     </div>
     <!-- ko if: settingsViewModel.settings.plugins.eeprom_marlin.m78 -->
     <div class="card">
-        <p><strong>Printer Stats (M78)</strong></p>
+        <p><strong>{{ _("Printer Stats (M78)") }}</strong></p>
         <!-- ko if: stats.prints -->
         <p>
             <strong>{{ _("Total Prints:") }}</strong> <span data-bind="text: stats.prints"></span>
@@ -66,7 +66,8 @@
                     <td>
                         <i class="fa fa-fw"
                            data-bind="css: {'fa-check text-success': val, 'fa-times text-error': !val}"></i>
-                        <span data-bind="text: val ? 'True' : 'False'"></span>
+                        <span data-bind="visible: val">{{ _("Yes") }}</span>
+                        <span data-bind="visible: !val">{{ _("No") }}</span>
                     </td>
                 </tr>
                 <!-- /ko -->

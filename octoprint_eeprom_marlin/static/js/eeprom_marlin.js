@@ -405,12 +405,12 @@ $(function () {
         /** Reset the EEPROM to factory defaults after confirmation. */
         self.reset_eeprom = function () {
             showConfirmationDialog(
-                "This will reset the EEPROM settings to factory defaults",
+                gettext("This will reset the EEPROM settings to factory defaults."),
                 function () {
                     OctoPrint.simpleApiCommand("eeprom_marlin", "reset");
                 },
                 {
-                    proceed: "Reset"
+                    proceed: gettext("Reset")
                 }
             );
         };
@@ -449,7 +449,7 @@ $(function () {
                 let success = response.success;
                 if (!success) {
                     new PNotify({
-                        title: "Error creating a backup",
+                        title: gettext("Error deleting a backup"),
                         text: response.error,
                         type: "error",
                         hide: false
@@ -491,14 +491,14 @@ $(function () {
                     let success = response.success;
                     if (!success) {
                         new PNotify({
-                            title: "Error creating a backup",
+                            title: gettext("Error creating a backup"),
                             text: response.error,
                             type: "error",
                             hide: false
                         });
                     } else {
                         new PNotify({
-                            title: "Backup created successfully",
+                            title: gettext("Backup created successfully"),
                             type: "success",
                             hide: true,
                             delay: 4000
@@ -523,15 +523,17 @@ $(function () {
                 let success = response.success;
                 if (!success) {
                     new PNotify({
-                        title: "Error restoring backup",
+                        title: gettext("Error restoring backup"),
                         text: response.error,
                         type: "error",
                         hide: false
                     });
                 } else {
                     new PNotify({
-                        title: "Backup restored successfully",
-                        text: "Restored " + response.name,
+                        title: gettext("Backup restored successfully"),
+                        text: _.sprintf(gettext("Restored %(name)s"), {
+                            name: response.name
+                        }),
                         type: "success",
                         hide: true,
                         delay: 4000
@@ -581,14 +583,14 @@ $(function () {
                     let success = response.success;
                     if (!success) {
                         new PNotify({
-                            title: "Error restoring backup",
+                            title: gettext("Error restoring backup"),
                             text: response.error,
                             type: "error",
                             hide: false
                         });
                     } else {
                         new PNotify({
-                            title: "Backup restored successfully",
+                            title: gettext("Backup restored successfully"),
                             type: "success",
                             hide: true,
                             delay: 4000

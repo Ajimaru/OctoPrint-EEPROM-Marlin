@@ -6,6 +6,8 @@ The Marlin EEPROM Editor shows the settings stored in your printer's EEPROM, let
 them and writes them back, and keeps backups. Settings are described on the
 [Configuration](Configuration.md) page.
 
+The interface follows OctoPrint's language setting; English and German are included.
+
 ## How it works
 
 ```mermaid
