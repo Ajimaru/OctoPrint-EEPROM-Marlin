@@ -1,44 +1,44 @@
 <ul class="nav nav-list sidenav">
     <li class="active">
-        <a data-toggle="tab" href="#eeprom_info">Firmware Info</a>
+        <a data-toggle="tab" href="#eeprom_info">{{ _("Firmware Info") }}</a>
     </li>
     <li data-bind="visible: eeprom.steps.visible">
-        <a data-toggle="tab" href="#eeprom_steps">Steps</a>
+        <a data-toggle="tab" href="#eeprom_steps">{{ _("Steps") }}</a>
     </li>
     <li data-bind="visible: eeprom.feedrate.visible">
-        <a data-toggle="tab" href="#eeprom_feedrate">Feedrate</a>
+        <a data-toggle="tab" href="#eeprom_feedrate">{{ _("Feedrate") }}</a>
     </li>
     <li data-bind="visible: eeprom.max_acceleration.visible() || eeprom.print_acceleration.visible()">
-        <a data-toggle="tab" href="#eeprom_acceleration">Acceleration</a>
+        <a data-toggle="tab" href="#eeprom_acceleration">{{ _("Acceleration") }}</a>
     </li>
     <li data-bind="visible: eeprom.home_offset.visible() || eeprom.probe_offset.visible()">
-        <a data-toggle="tab" href="#eeprom_offset">Offsets</a>
+        <a data-toggle="tab" href="#eeprom_offset">{{ _("Offsets") }}</a>
     </li>
     <li data-bind="visible: eeprom.bed_pid.visible() || eeprom.hotend_pid.visible()">
-        <a data-toggle="tab" href="#eeprom_pid">PID</a>
+        <a data-toggle="tab" href="#eeprom_pid">{{ _("PID") }}</a>
     </li>
     <li data-bind="visible: eeprom.delta.visible">
-        <a data-toggle="tab" href="#eeprom_delta">Delta</a>
+        <a data-toggle="tab" href="#eeprom_delta">{{ _("Delta") }}</a>
     </li>
     <li data-bind="visible: eeprom.endstop.visible">
-        <a data-toggle="tab" href="#eeprom_endstop">Endstop</a>
+        <a data-toggle="tab" href="#eeprom_endstop">{{ _("Endstop") }}</a>
     </li>
     <li data-bind="visible: eeprom.filament.visible">
-        <a data-toggle="tab" href="#eeprom_material">Material</a>
+        <a data-toggle="tab" href="#eeprom_material">{{ _("Material") }}</a>
     </li>
     <li data-bind="visible: eeprom.autolevel.visible">
-        <a data-toggle="tab" href="#eeprom_autolevel">Autolevel</a>
+        <a data-toggle="tab" href="#eeprom_autolevel">{{ _("Autolevel") }}</a>
     </li>
     <li data-bind="visible: eeprom.tmc_current.visible() || eeprom.tmc_hybrid.visible()">
-        <a data-toggle="tab" href="#eeprom_tmc">TMC Drivers</a>
+        <a data-toggle="tab" href="#eeprom_tmc">{{ _("TMC Drivers") }}</a>
     </li>
     <li data-bind="visible: eeprom.linear.visible">
-        <a data-toggle="tab" href="#eeprom_linear">Linear Advance</a>
+        <a data-toggle="tab" href="#eeprom_linear">{{ _("Linear Advance") }}</a>
     </li>
     <li data-bind="visible: eeprom.advanced.visible">
-        <a data-toggle="tab" href="#eeprom_advanced">Advanced</a>
+        <a data-toggle="tab" href="#eeprom_advanced">{{ _("Advanced") }}</a>
     </li>
     <li data-bind="visible: eeprom.input_shaping.visible">
-        <a data-toggle="tab" href="#eeprom_input">Input Shaping</a>
+        <a data-toggle="tab" href="#eeprom_input">{{ _("Input Shaping") }}</a>
     </li>
 </ul>

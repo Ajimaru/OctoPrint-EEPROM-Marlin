@@ -10,6 +10,12 @@ from dataclasses import asdict, dataclass, field
 
 from octoprint.util import dict_merge
 
+
+def N_(text):
+    """Mark a field label for extraction; the templates translate it with _()."""
+    return text
+
+
 # This defines the data structure used in both the frontend and the backend. Must be kept in sync with
 # the observables in the viewmodel. UI will update automatically from this structure using the Jinja templates.
 # JAVASCRIPT OBSERVABLES MUST ALSO BE UPDATED
@@ -21,10 +27,10 @@ ALL_DATA_STRUCTURE = {
     "steps": {
         "command": "M92",
         "params": {
-            "X": {"type": "float1", "label": "X Steps", "units": "steps/mm"},
-            "Y": {"type": "float1", "label": "Y Steps", "units": "steps/mm"},
-            "Z": {"type": "float1", "label": "Z Steps", "units": "steps/mm"},
-            "E": {"type": "float1", "label": "E Steps", "units": "steps/mm"},
+            "X": {"type": "float1", "label": N_("X Steps"), "units": "steps/mm"},
+            "Y": {"type": "float1", "label": N_("Y Steps"), "units": "steps/mm"},
+            "Z": {"type": "float1", "label": N_("Z Steps"), "units": "steps/mm"},
+            "E": {"type": "float1", "label": N_("E Steps"), "units": "steps/mm"},
         },
         "switches": ["T"],
         "name": "Steps",
@@ -33,10 +39,10 @@ ALL_DATA_STRUCTURE = {
     "feedrate": {
         "command": "M203",
         "params": {
-            "X": {"type": "float1", "label": "X axis", "units": "mm/s"},
-            "Y": {"type": "float1", "label": "Y axis", "units": "mm/s"},
-            "Z": {"type": "float1", "label": "Z axis", "units": "mm/s"},
-            "E": {"type": "float1", "label": "E axis", "units": "mm/s"},
+            "X": {"type": "float1", "label": N_("X axis"), "units": "mm/s"},
+            "Y": {"type": "float1", "label": N_("Y axis"), "units": "mm/s"},
+            "Z": {"type": "float1", "label": N_("Z axis"), "units": "mm/s"},
+            "E": {"type": "float1", "label": N_("E axis"), "units": "mm/s"},
         },
         "switches": ["T"],
         "name": "Feedrate",
@@ -47,22 +53,22 @@ ALL_DATA_STRUCTURE = {
         "params": {
             "X": {
                 "type": "float1",
-                "label": "X maximum acceleration",
+                "label": N_("X maximum acceleration"),
                 "units": "mm/s2",
             },
             "Y": {
                 "type": "float1",
-                "label": "Y maximum acceleration",
+                "label": N_("Y maximum acceleration"),
                 "units": "mm/s2",
             },
             "Z": {
                 "type": "float1",
-                "label": "Z maximum acceleration",
+                "label": N_("Z maximum acceleration"),
                 "units": "mm/s2",
             },
             "E": {
                 "type": "float1",
-                "label": "E maximum acceleration",
+                "label": N_("E maximum acceleration"),
                 "units": "mm/s2",
             },
         },
@@ -73,9 +79,17 @@ ALL_DATA_STRUCTURE = {
     "print_acceleration": {
         "command": "M204",
         "params": {
-            "P": {"type": "float1", "label": "Printing acceleration", "units": "mm/s2"},
-            "R": {"type": "float1", "label": "Retract acceleration", "units": "mm/s2"},
-            "T": {"type": "float1", "label": "Travel acceleration", "units": "mm/s2"},
+            "P": {
+                "type": "float1",
+                "label": N_("Printing acceleration"),
+                "units": "mm/s2",
+            },
+            "R": {
+                "type": "float1",
+                "label": N_("Retract acceleration"),
+                "units": "mm/s2",
+            },
+            "T": {"type": "float1", "label": N_("Travel acceleration"), "units": "mm/s2"},
         },
         "name": "Print Acceleration",
         "link": "https://marlinfw.org/docs/gcode/M204.html",
@@ -83,9 +97,9 @@ ALL_DATA_STRUCTURE = {
     "probe_offset": {
         "command": "M851",
         "params": {
-            "X": {"type": "float2", "label": "Z probe X offset", "units": "mm"},
-            "Y": {"type": "float2", "label": "Z probe Y offset", "units": "mm"},
-            "Z": {"type": "float2", "label": "Z probe Z offset", "units": "mm"},
+            "X": {"type": "float2", "label": N_("Z probe X offset"), "units": "mm"},
+            "Y": {"type": "float2", "label": N_("Z probe Y offset"), "units": "mm"},
+            "Z": {"type": "float2", "label": N_("Z probe Z offset"), "units": "mm"},
         },
         "name": "Probe Offset",
         "link": "https://marlinfw.org/docs/gcode/M851.html",
@@ -93,9 +107,9 @@ ALL_DATA_STRUCTURE = {
     "home_offset": {
         "command": "M206",
         "params": {
-            "X": {"type": "float2", "label": "X home offset", "units": "mm"},
-            "Y": {"type": "float2", "label": "Y home offset", "units": "mm"},
-            "Z": {"type": "float2", "label": "Z home offset", "units": "mm"},
+            "X": {"type": "float2", "label": N_("X home offset"), "units": "mm"},
+            "Y": {"type": "float2", "label": N_("Y home offset"), "units": "mm"},
+            "Z": {"type": "float2", "label": N_("Z home offset"), "units": "mm"},
         },
         "name": "Home Offset",
         "link": "https://marlinfw.org/docs/gcode/M206.html",
@@ -103,9 +117,9 @@ ALL_DATA_STRUCTURE = {
     "endstop": {
         "command": "M666",
         "params": {
-            "X": {"type": "float2", "label": "Adjustment for X", "units": "mm"},
-            "Y": {"type": "float2", "label": "Adjustment for Y", "units": "mm"},
-            "Z": {"type": "float2", "label": "Adjustment for Z", "units": "mm"},
+            "X": {"type": "float2", "label": N_("Adjustment for X"), "units": "mm"},
+            "Y": {"type": "float2", "label": N_("Adjustment for Y"), "units": "mm"},
+            "Z": {"type": "float2", "label": N_("Adjustment for Z"), "units": "mm"},
         },
         "name": "Endstop Offsets",
         "link": "https://marlinfw.org/docs/gcode/M666.html",
@@ -113,30 +127,32 @@ ALL_DATA_STRUCTURE = {
     "delta": {
         "command": "M665",
         "params": {
-            "L": {"type": "float2", "label": "Diagonal rod"},
-            "R": {"type": "float2", "label": "Delta radius"},
-            "H": {"type": "float2", "label": "Delta height"},
-            "S": {"type": "float2", "label": "Segments per second"},
-            "X": {"type": "float2", "label": "Alpha (Tower 1) angle trim"},
-            "Y": {"type": "float2", "label": "Beta (Tower 2) angle trim"},
-            "Z": {"type": "float2", "label": "Gamma (Tower 3) angle trim"},
-            "A": {"type": "float2", "label": "Alpha (Tower 1) diagonal rod trim"},
-            "B": {"type": "float2", "label": "Beta (Tower 2) diagonal rod trim"},
-            "C": {"type": "float2", "label": "Gamma (Tower 3) diagonal rod trim"},
+            "L": {"type": "float2", "label": N_("Diagonal rod")},
+            "R": {"type": "float2", "label": N_("Delta radius")},
+            "H": {"type": "float2", "label": N_("Delta height")},
+            "S": {"type": "float2", "label": N_("Segments per second")},
+            "X": {"type": "float2", "label": N_("Alpha (Tower 1) angle trim")},
+            "Y": {"type": "float2", "label": N_("Beta (Tower 2) angle trim")},
+            "Z": {"type": "float2", "label": N_("Gamma (Tower 3) angle trim")},
+            "A": {"type": "float2", "label": N_("Alpha (Tower 1) diagonal rod trim")},
+            "B": {"type": "float2", "label": N_("Beta (Tower 2) diagonal rod trim")},
+            "C": {"type": "float2", "label": N_("Gamma (Tower 3) diagonal rod trim")},
         },
         "name": "Delta Configuration",
         "link": "https://marlinfw.org/docs/gcode/M665.html",
     },
     "linear": {
         "command": "M900",
-        "params": {"K": {"type": "float2", "label": "K factor"}},
+        "params": {"K": {"type": "float2", "label": N_("K factor")}},
         "switches": ["T"],
         "name": "Linear Advance",
         "link": "https://marlinfw.org/docs/gcode/M900.html",
     },
     "filament": {
         "command": "M200",
-        "params": {"D": {"type": "float2", "label": "Filament Diameter", "units": "mm"}},
+        "params": {
+            "D": {"type": "float2", "label": N_("Filament Diameter"), "units": "mm"}
+        },
         "switches": ["T"],
         "name": "Filament Settings",
         "link": "https://marlinfw.org/docs/gcode/M200.html",
@@ -144,9 +160,9 @@ ALL_DATA_STRUCTURE = {
     "hotend_pid": {
         "command": "M301",
         "params": {
-            "P": {"type": "float2", "label": "Hotend kP"},
-            "I": {"type": "float2", "label": "Hotend kI"},
-            "D": {"type": "float2", "label": "Hotend kD"},
+            "P": {"type": "float2", "label": N_("Hotend kP")},
+            "I": {"type": "float2", "label": N_("Hotend kI")},
+            "D": {"type": "float2", "label": N_("Hotend kD")},
         },
         "switches": ["E"],
         "name": "Hotend PID",
@@ -155,9 +171,9 @@ ALL_DATA_STRUCTURE = {
     "bed_pid": {
         "command": "M304",
         "params": {
-            "P": {"type": "float2", "label": "Bed kP"},
-            "I": {"type": "float2", "label": "Bed kI"},
-            "D": {"type": "float2", "label": "Bed kD"},
+            "P": {"type": "float2", "label": N_("Bed kP")},
+            "I": {"type": "float2", "label": N_("Bed kI")},
+            "D": {"type": "float2", "label": N_("Bed kD")},
         },
         "name": "Bed PID",
         "link": "https://marlinfw.org/docs/gcode/M304.html",
@@ -167,20 +183,20 @@ ALL_DATA_STRUCTURE = {
         "params": {
             "A": {
                 "type": "float2",
-                "label": "Ambient heat transfer coefficient (no fan)",
+                "label": N_("Ambient heat transfer coefficient (no fan)"),
             },
-            "C": {"type": "float2", "label": "Heatblock capacity", "untits": "J/K"},
+            "C": {"type": "float2", "label": N_("Heatblock capacity"), "untits": "J/K"},
             "F": {
                 "type": "float2",
-                "label": "Ambient heat transfer coefficient (fan on full).",
+                "label": N_("Ambient heat transfer coefficient (fan on full)."),
             },
             "H": {
                 "type": "float2",
-                "label": "Filament heat capacity",
+                "label": N_("Filament heat capacity"),
                 "units": "J/K/mm",
             },
-            "P": {"type": "int", "label": "Heater power", "units": "W"},
-            "R": {"type": "int", "label": "Sensor responsiveness"},
+            "P": {"type": "int", "label": N_("Heater power"), "units": "W"},
+            "R": {"type": "int", "label": N_("Sensor responsiveness")},
         },
         "switches": ["E"],
         "name": "Hotend MPC",
@@ -189,22 +205,22 @@ ALL_DATA_STRUCTURE = {
     "advanced": {
         "command": "M205",
         "params": {
-            "B": {"type": "float2", "label": "Minimum segment time", "units": "µs"},
-            "E": {"type": "float2", "label": "E max jerk", "units": "mm/s"},
-            "J": {"type": "float2", "label": "Junction Deviation"},
+            "B": {"type": "float2", "label": N_("Minimum segment time"), "units": "µs"},
+            "E": {"type": "float2", "label": N_("E max jerk"), "units": "mm/s"},
+            "J": {"type": "float2", "label": N_("Junction Deviation")},
             "S": {
                 "type": "float1",
-                "label": "Minimum feedrate for print moves",
+                "label": N_("Minimum feedrate for print moves"),
                 "units": "mm/s",
             },
             "T": {
                 "type": "float1",
-                "label": "Minimum feedrate for travel moves",
+                "label": N_("Minimum feedrate for travel moves"),
                 "units": "mm/s",
             },
-            "X": {"type": "float1", "label": "X max jerk", "units": "mm/s"},
-            "Y": {"type": "float1", "label": "Y max jerk", "units": "mm/s"},
-            "Z": {"type": "float1", "label": "Z max jerk", "units": "mm/s"},
+            "X": {"type": "float1", "label": N_("X max jerk"), "units": "mm/s"},
+            "Y": {"type": "float1", "label": N_("Y max jerk"), "units": "mm/s"},
+            "Z": {"type": "float1", "label": N_("Z max jerk"), "units": "mm/s"},
         },
         "name": "Advanced",
         "link": "https://marlinfw.org/docs/gcode/M205.html",
@@ -212,8 +228,8 @@ ALL_DATA_STRUCTURE = {
     "autolevel": {
         "command": "M420",
         "params": {
-            "S": {"type": "bool", "label": "Enabled"},
-            "Z": {"type": "float1", "label": "Z fade height", "units": "mm"},
+            "S": {"type": "bool", "label": N_("Enabled")},
+            "Z": {"type": "float1", "label": N_("Z fade height"), "units": "mm"},
         },
         "name": "Autolevel",
         "link": "https://marlinfw.org/docs/gcode/M420.html",
@@ -221,17 +237,17 @@ ALL_DATA_STRUCTURE = {
     "material": {
         "command": "M145",
         "params": {
-            "H": {"type": "float1", "label": "Hotend temperature", "units": "°C"},
-            "B": {"type": "float1", "label": "Bed temperature", "units": "°C"},
-            "F": {"type": "int", "label": "Fan speed", "units": "0-255"},
+            "H": {"type": "float1", "label": N_("Hotend temperature"), "units": "°C"},
+            "B": {"type": "float1", "label": N_("Bed temperature"), "units": "°C"},
+            "F": {"type": "int", "label": N_("Fan speed"), "units": "0-255"},
         },
         "switches": ["S"],
     },
     "filament_change": {
         "command": "M603",
         "params": {
-            "L": {"type": "float1", "label": "Load length", "units": "mm"},
-            "U": {"type": "float1", "label": "Unload length", "units": "mm"},
+            "L": {"type": "float1", "label": N_("Load length"), "units": "mm"},
+            "U": {"type": "float1", "label": N_("Unload length"), "units": "mm"},
         },
         "name": "Filament Change",
         "link": "https://marlinfw.org/docs/gcode/M603.html",
@@ -239,9 +255,9 @@ ALL_DATA_STRUCTURE = {
     "filament_runout": {
         "command": "M412",
         "params": {
-            "D": {"type": "float2", "label": "Runout Distance", "units": "mm"},
-            "H": {"type": "bool", "label": "Enable host handling of filament runout"},
-            "S": {"type": "bool", "label": "Enable filament runout sensor"},
+            "D": {"type": "float2", "label": N_("Runout Distance"), "units": "mm"},
+            "H": {"type": "bool", "label": N_("Enable host handling of filament runout")},
+            "S": {"type": "bool", "label": N_("Enable filament runout sensor")},
         },
         "name": "Filament Runout Sensor",
         "link": "https://marlinfw.org/docs/gcode/M412.html",
@@ -249,10 +265,10 @@ ALL_DATA_STRUCTURE = {
     "tmc_current": {
         "command": "M906",
         "params": {
-            "E": {"type": "float2", "label": "Current for E0 Stepper", "units": "mA"},
-            "X": {"type": "float2", "label": "Current for X Stepper", "units": "mA"},
-            "Y": {"type": "float2", "label": "Current for Y Stepper", "units": "mA"},
-            "Z": {"type": "float2", "label": "Current for Z Stepper", "units": "mA"},
+            "E": {"type": "float2", "label": N_("Current for E0 Stepper"), "units": "mA"},
+            "X": {"type": "float2", "label": N_("Current for X Stepper"), "units": "mA"},
+            "Y": {"type": "float2", "label": N_("Current for Y Stepper"), "units": "mA"},
+            "Z": {"type": "float2", "label": N_("Current for Z Stepper"), "units": "mA"},
         },
         "switches": ["I", "T"],
         "link": "https://marlinfw.org/docs/gcode/M906.html",
@@ -260,10 +276,10 @@ ALL_DATA_STRUCTURE = {
     "tmc_hybrid": {
         "command": "M913",
         "params": {
-            "X": {"type": "float2", "label": "Hybrid Threshold for X axis"},
-            "Y": {"type": "float2", "label": "Hybrid Threshold for Y axis"},
-            "Z": {"type": "float2", "label": "Hybrid Threshold for Z axis"},
-            "E": {"type": "float2", "label": "Hybrid Threshold for E axis"},
+            "X": {"type": "float2", "label": N_("Hybrid Threshold for X axis")},
+            "Y": {"type": "float2", "label": N_("Hybrid Threshold for Y axis")},
+            "Z": {"type": "float2", "label": N_("Hybrid Threshold for Z axis")},
+            "E": {"type": "float2", "label": N_("Hybrid Threshold for E axis")},
         },
         "link": "https://marlinfw.org/docs/gcode/M913.html",
         "switches": ["I", "T"],
@@ -271,9 +287,9 @@ ALL_DATA_STRUCTURE = {
     "temperature_units": {
         "command": "M149",
         "params": {
-            "C": {"type": "bool", "label": "Celsius"},
-            "F": {"type": "bool", "label": "Fahrenheit"},
-            "K": {"type": "bool", "label": "Kelvin"},
+            "C": {"type": "bool", "label": N_("Celsius")},
+            "F": {"type": "bool", "label": N_("Fahrenheit")},
+            "K": {"type": "bool", "label": N_("Kelvin")},
         },
         "name": "Temperature Units",
         "link": "https://marlinfw.org/docs/gcode/M149.html",
@@ -281,11 +297,11 @@ ALL_DATA_STRUCTURE = {
     "motor_current": {
         "command": "M907",
         "params": {
-            "X": {"type": "int", "label": "X motor current", "units": "mA"},
-            "Y": {"type": "int", "label": "Y motor current", "units": "mA"},
-            "Z": {"type": "int", "label": "Z motor current", "units": "mA"},
-            "E": {"type": "int", "label": "E motor current", "units": "mA"},
-            "B": {"type": "int", "label": "Bed motor current", "units": "mA"},
+            "X": {"type": "int", "label": N_("X motor current"), "units": "mA"},
+            "Y": {"type": "int", "label": N_("Y motor current"), "units": "mA"},
+            "Z": {"type": "int", "label": N_("Z motor current"), "units": "mA"},
+            "E": {"type": "int", "label": N_("E motor current"), "units": "mA"},
+            "B": {"type": "int", "label": N_("Bed motor current"), "units": "mA"},
         },
         "name": "Motor Current",
         "link": "https://marlinfw.org/docs/gcode/M907.html",
@@ -293,11 +309,11 @@ ALL_DATA_STRUCTURE = {
     "backlash": {
         "command": "M425",
         "params": {
-            "F": {"type": "float2", "label": "Backlash correction factor"},
-            "S": {"type": "float2", "label": "Backlash smoothing mm"},
-            "X": {"type": "float2", "label": "X backlash distance", "units": "mm"},
-            "Y": {"type": "float2", "label": "Y backlash distance", "units": "mm"},
-            "Z": {"type": "float2", "label": "Z backlash distance", "units": "mm"},
+            "F": {"type": "float2", "label": N_("Backlash correction factor")},
+            "S": {"type": "float2", "label": N_("Backlash smoothing mm")},
+            "X": {"type": "float2", "label": N_("X backlash distance"), "units": "mm"},
+            "Y": {"type": "float2", "label": N_("Y backlash distance"), "units": "mm"},
+            "Z": {"type": "float2", "label": N_("Z backlash distance"), "units": "mm"},
         },
         "name": "Backlash Compensation",
         "link": "https://marlinfw.org/docs/gcode/M425.html",
@@ -305,8 +321,8 @@ ALL_DATA_STRUCTURE = {
     "input_shaping": {
         "command": "M593",
         "params": {
-            "F": {"type": "float2", "label": "Damping Frequency", "units": "Hz"},
-            "D": {"type": "float2", "label": "Zeta / Damping Factor"},
+            "F": {"type": "float2", "label": N_("Damping Frequency"), "units": "Hz"},
+            "D": {"type": "float2", "label": N_("Zeta / Damping Factor")},
         },
         "switches": ["X", "Y"],
         "switchesNotIndexed": True,

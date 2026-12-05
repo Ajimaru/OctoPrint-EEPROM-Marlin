@@ -1,0 +1,820 @@
+# Translations template for OctoPrint-EEPROM-Marlin.
+# Copyright (C) 2026 The OctoPrint Project
+# This file is distributed under the same license as the
+# OctoPrint-EEPROM-Marlin project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: OctoPrint-EEPROM-Marlin 4.0.0.9.dev5\n"
+"Report-Msgid-Bugs-To: i18n@octoprint.org\n"
+"POT-Creation-Date: 2026-12-05 08:48+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: octoprint_eeprom_marlin/data.py:30
+msgid "X Steps"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:31
+msgid "Y Steps"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:32
+msgid "Z Steps"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:33
+msgid "E Steps"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:42
+msgid "X axis"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:43
+msgid "Y axis"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:44
+msgid "Z axis"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:45
+msgid "E axis"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:56
+msgid "X maximum acceleration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:61
+msgid "Y maximum acceleration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:66
+msgid "Z maximum acceleration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:71
+msgid "E maximum acceleration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:84
+msgid "Printing acceleration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:89
+msgid "Retract acceleration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:92
+msgid "Travel acceleration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:100
+msgid "Z probe X offset"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:101
+msgid "Z probe Y offset"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:102
+msgid "Z probe Z offset"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:110
+msgid "X home offset"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:111
+msgid "Y home offset"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:112
+msgid "Z home offset"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:120
+msgid "Adjustment for X"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:121
+msgid "Adjustment for Y"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:122
+msgid "Adjustment for Z"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:130
+msgid "Diagonal rod"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:131
+msgid "Delta radius"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:132
+msgid "Delta height"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:133
+msgid "Segments per second"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:134
+msgid "Alpha (Tower 1) angle trim"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:135
+msgid "Beta (Tower 2) angle trim"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:136
+msgid "Gamma (Tower 3) angle trim"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:137
+msgid "Alpha (Tower 1) diagonal rod trim"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:138
+msgid "Beta (Tower 2) diagonal rod trim"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:139
+msgid "Gamma (Tower 3) diagonal rod trim"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:146
+msgid "K factor"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:154
+msgid "Filament Diameter"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:163
+msgid "Hotend kP"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:164
+msgid "Hotend kI"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:165
+msgid "Hotend kD"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:174
+msgid "Bed kP"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:175
+msgid "Bed kI"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:176
+msgid "Bed kD"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:186
+msgid "Ambient heat transfer coefficient (no fan)"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:188
+msgid "Heatblock capacity"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:191
+msgid "Ambient heat transfer coefficient (fan on full)."
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:195
+msgid "Filament heat capacity"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:198
+msgid "Heater power"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:199
+msgid "Sensor responsiveness"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:208
+msgid "Minimum segment time"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:209
+msgid "E max jerk"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:210
+msgid "Junction Deviation"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:213
+msgid "Minimum feedrate for print moves"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:218
+msgid "Minimum feedrate for travel moves"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:221
+msgid "X max jerk"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:222
+msgid "Y max jerk"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:223
+msgid "Z max jerk"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:231
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:53
+msgid "Enabled"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:232
+msgid "Z fade height"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:240
+msgid "Hotend temperature"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:241
+msgid "Bed temperature"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:242
+msgid "Fan speed"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:249
+msgid "Load length"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:250
+msgid "Unload length"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:258
+msgid "Runout Distance"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:259
+msgid "Enable host handling of filament runout"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:260
+msgid "Enable filament runout sensor"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:268
+msgid "Current for E0 Stepper"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:269
+msgid "Current for X Stepper"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:270
+msgid "Current for Y Stepper"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:271
+msgid "Current for Z Stepper"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:279
+msgid "Hybrid Threshold for X axis"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:280
+msgid "Hybrid Threshold for Y axis"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:281
+msgid "Hybrid Threshold for Z axis"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:282
+msgid "Hybrid Threshold for E axis"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:290
+msgid "Celsius"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:291
+msgid "Fahrenheit"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:292
+msgid "Kelvin"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:300
+msgid "X motor current"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:301
+msgid "Y motor current"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:302
+msgid "Z motor current"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:303
+msgid "E motor current"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:304
+msgid "Bed motor current"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:312
+msgid "Backlash correction factor"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:313
+msgid "Backlash smoothing mm"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:314
+msgid "X backlash distance"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:315
+msgid "Y backlash distance"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:316
+msgid "Z backlash distance"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:324
+msgid "Damping Frequency"
+msgstr ""
+
+#: octoprint_eeprom_marlin/data.py:325
+msgid "Zeta / Damping Factor"
+msgstr ""
+
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:408
+msgid "This will reset the EEPROM settings to factory defaults."
+msgstr ""
+
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:413
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:30
+msgid "Reset"
+msgstr ""
+
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:452
+msgid "Error deleting a backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:494
+msgid "Error creating a backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:501
+msgid "Backup created successfully"
+msgstr ""
+
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:526
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:586
+msgid "Error restoring backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:533
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:593
+msgid "Backup restored successfully"
+msgstr ""
+
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:534
+#, python-format
+msgid "Restored %(name)s"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/contributors.jinja2:4
+msgid "Contributors!"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/contributors.jinja2:7
+msgid ""
+"These wonderful people have helped out in development of this plugin. "
+"Whether it's fixing bugs, improvements to the code, or new features, all "
+"are useful!"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/contributors.jinja2:8
+msgid ""
+"Want to see your name here? Get involved over on the repo. Any help is "
+"always appreciated!"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/contributors.jinja2:23
+#: octoprint_eeprom_marlin/templates/snippets/upload_modal.jinja2:38
+msgid "Close"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:2
+msgid "Marlin EEPROM Editor"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:6
+msgid "Use M503"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:12
+msgid "If disabled, the plugin will fall back on M501."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:19
+msgid "Use custom backup names"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:26
+msgid ""
+"If enabled, a popup box will be shown to allow you to name the backup. "
+"Otherwise auto-generated."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:32
+msgid "Enable viewing printer stats (M78)"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:39
+msgid ""
+"If enabled, the plugin will collect the printer statistics from the M78 "
+"command to display in the info tab."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:47
+msgid "View Contributors"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:53
+msgid "Marlin EEPROM Editor, based on the plugin by"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:53
+msgid "Version"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:54
+msgid "Release Notes"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:10
+msgid "Editor"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:19
+msgid "Load"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:25
+msgid "Save"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:39
+msgid "Backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:73
+msgid ""
+"Your user account does not have the correct permissions to use this "
+"feature."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:74
+msgid "You need to ask the administrator of this instance to enable it for you."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/alerts/printer.jinja2:3
+msgid "Read-only mode"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/alerts/printer.jinja2:6
+msgid ""
+"The printer is printing, so EEPROM configuration is disabled. The editor "
+"is in read-only mode."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/alerts/printer.jinja2:9
+msgid ""
+"The printer is disconnected, so EEPROM configuration is disabled. The "
+"editor is in read-only mode."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/alerts/printer.jinja2:13
+msgid "Your account does not have permission to edit the EEPROM settings."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/alerts/printer_locked.jinja2:7
+msgid "Looks like the printer is locked"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/alerts/printer_locked.jinja2:9
+msgid "Unlock the printer and then press 'Load' to use the EEPROM editor"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/backup/content.jinja2:5
+#: octoprint_eeprom_marlin/templates/snippets/backup_name_modal.jinja2:19
+msgid "Backup Name"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/backup/content.jinja2:6
+msgid "Time"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/backup/content.jinja2:7
+msgid "Actions"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/backup/content.jinja2:18
+msgid "Restore Backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/backup/content.jinja2:23
+msgid "Delete Backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/backup/content.jinja2:28
+msgid "Download Backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/backup/content.jinja2:37
+msgid ""
+"Looks like there are no backups stored on the system. Why not create one "
+"now?"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/backup/controls.jinja2:4
+msgid "New backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/backup/controls.jinja2:11
+msgid "Upload backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/overlays/loading.jinja2:7
+msgid "EEPROM Editor"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/overlays/loading.jinja2:9
+msgid "Loading"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/overlays/not_connected.jinja2:10
+msgid "Looks like the printer is disconnected"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/overlays/not_connected.jinja2:12
+msgid "Connect to the printer to edit its configuration."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/overlays/not_marlin.jinja2:7
+msgid "It looks like your firmware is not Marlin"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/overlays/not_marlin.jinja2:10
+msgid "Firmware reports name as:"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/overlays/not_marlin.jinja2:13
+msgid "This plugin only works with Marlin Firmware, sorry!"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/backup_name_modal.jinja2:11
+msgid "Name your backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/backup_name_modal.jinja2:14
+msgid "This name will be used when creating your backup."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/backup_name_modal.jinja2:15
+msgid ""
+"Note that it will be sanitised before use, any illegal characters will be"
+" replaced."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/backup_name_modal.jinja2:32
+msgid "Cancel"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/backup_name_modal.jinja2:34
+msgid "Create backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/upload_modal.jinja2:11
+msgid "Upload a backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/upload_modal.jinja2:14
+msgid "Select a file to upload and restore."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/upload_modal.jinja2:16
+msgid "Backup upload is currently disabled while the editor is in read only mode"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/upload_modal.jinja2:20
+msgid "Backup file"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/upload_modal.jinja2:23
+msgid "Select File"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/upload_modal.jinja2:40
+msgid "Upload & restore"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:4
+msgid "Firmware Name:"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:14
+msgid "Printer Stats (M78)"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:17
+msgid "Total Prints:"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:22
+msgid "Finished Prints:"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:27
+msgid "Failed Prints:"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:32
+msgid "Total Print Time:"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:37
+msgid "Longest Print:"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:42
+msgid "Filament used:"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:52
+msgid "Capability"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:69
+msgid "Yes"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/info.jinja2:70
+msgid "No"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:8
+msgid "Marlin Docs"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:31
+msgid "Print Acceleration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:32
+msgid "Maximum Acceleration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:34
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:39
+msgid "Advanced"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:36
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:30
+msgid "Autolevel"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:38
+msgid "Delta Configuration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:41
+msgid "Endstop Offsets"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:43
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:9
+msgid "Feedrate"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:45
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:36
+msgid "Linear Advance"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:47
+msgid "Filament Settings"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:48
+msgid "Filament Sensor Settings"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:49
+msgid "Filament Change Settings"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:50
+msgid "Material Preset"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:53
+msgid "Home Offset"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:54
+msgid "Probe Offset"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:57
+msgid "Hotend PID"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:58
+msgid "Hotend MPC"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:59
+msgid "Bed PID"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:61
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:6
+msgid "Steps"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:63
+msgid "TMC Driver Current"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:64
+msgid "TMC Hybrid Threshold"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:67
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:42
+msgid "Input Shaping"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:3
+msgid "Firmware Info"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:12
+msgid "Acceleration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:15
+msgid "Offsets"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:18
+msgid "PID"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:21
+msgid "Delta"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:24
+msgid "Endstop"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:27
+msgid "Material"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:33
+msgid "TMC Drivers"
+msgstr ""
+

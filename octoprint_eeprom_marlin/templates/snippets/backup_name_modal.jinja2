@@ -8,11 +8,11 @@
                 class="close"
                 data-dismiss="modal"
                 aria-hidden="true">×</button>
-        <h3>Name your backup</h3>
+        <h3>{{ _("Name your backup") }}</h3>
     </div>
     <div class="modal-body">
-        <p>This name will be used when creating your backup</p>
-        <p>Note that it will be sanitised before use, any illegal characters will be replaced.</p>
+        <p>{{ _("This name will be used when creating your backup.") }}</p>
+        <p>{{ _("Note that it will be sanitised before use, any illegal characters will be replaced.") }}</p>
         <form class="form-horizontal" onsubmit="return false;">
             <div class="control-group">
                 <label for="eepromBackupNameInput"
@@ -27,7 +27,9 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button class="btn" data-dismiss="modal" aria-hidden="true">Cancel</button>
+        <button class="btn"
+                data-dismiss="modal"
+                aria-hidden="true">{{ _("Cancel") }}</button>
         <button class="btn btn-primary"
                 data-bind="click: create_backup">{{ _("Create backup") }}</button>
     </div>

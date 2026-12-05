@@ -1,5 +1,5 @@
 {% autoescape true %}
-    <h4>Marlin EEPROM Editor</h4>
+    <h4>{{ _("Marlin EEPROM Editor") }}</h4>
 
     <form class="form-horizontal" onsubmit="return false;">
         <div class="control-group">
@@ -9,7 +9,7 @@
                        type="checkbox"
                        class="inline"
                        data-bind="checked: settings.plugins.eeprom_marlin.use_m503">
-                <p class="help-block">If disabled, the plugin will fall back on M501.</p>
+                <p class="help-block">{{ _("If disabled, the plugin will fall back on M501.") }}</p>
             </div>
 
         </div>
@@ -23,7 +23,7 @@
                        class="inline"
                        data-bind="checked: settings.plugins.eeprom_marlin.custom_name">
                 <p class="help-block">
-                    If enabled, a popup box will be shown to allow you to name the backup. Otherwise auto-generated.
+                    {{ _("If enabled, a popup box will be shown to allow you to name the backup. Otherwise auto-generated.") }}
                 </p>
             </div>
         </div>
@@ -36,7 +36,7 @@
                        class="inline"
                        data-bind="checked: settings.plugins.eeprom_marlin.m78">
                 <p class="help-block">
-                    If enabled, the plugin will collect the printer statistics from the M78 command to display in the info tab.
+                    {{ _("If enabled, the plugin will collect the printer statistics from the M78 command to display in the info tab.") }}
                 </p>
             </div>
         </div>
@@ -44,14 +44,14 @@
 
     <button class="btn btn-primary"
             data-toggle="modal"
-            data-target="#EEPROMContributorModal">View Contributors</button>
+            data-target="#EEPROMContributorModal">{{ _("View Contributors") }}</button>
 
     <!-- Footer -->
     <div>
         <hr>
         <p>
-            Marlin EEPROM Editor, based on the plugin by <a href="https://github.com/cp2004" target="_blank">Charlie Powell</a> | <i class="fa fa-tag text-success"></i> Version {{ plugin_eeprom_marlin_version }} - <a href="https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/releases"
-                                                                                                                                                                                                                         target="_blank">Release Notes</a>
+            {{ _("Marlin EEPROM Editor, based on the plugin by") }} <a href="https://github.com/cp2004" target="_blank">Charlie Powell</a> | <i class="fa fa-tag text-success"></i> {{ _("Version") }} {{ plugin_eeprom_marlin_version }} - <a href="https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/releases"
+                                                                                                                                                                                                                                               target="_blank">{{ _("Release Notes") }}</a>
         </p>
     </div>
     <!-- Contributor modal -->
