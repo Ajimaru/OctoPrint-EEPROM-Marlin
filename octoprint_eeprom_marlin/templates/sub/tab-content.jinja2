@@ -2,10 +2,10 @@
 
 {% macro section(name, id) %}
     <div data-bind="visible: eeprom.{{ id }}.visible">
-        <strong>{{ _(name) }}</strong>
+        <strong>{{ name }}</strong>
         <a href="{{ plugin_eeprom_marlin_DATA_STRUCTURE[id].link }}"
            target="_blank"
-           class="pull-right">Marlin Docs</a>
+           class="pull-right">{{ _("Marlin Docs") }}</a>
         <hr>
 
         {% for key, value in plugin_eeprom_marlin_DATA_STRUCTURE[id].params.items() %}
@@ -28,39 +28,41 @@
 
 <div id="eeprom_info" class="tab-pane active">{% include "sub/info.jinja2" %}</div>
 <div id="eeprom_acceleration" class="tab-pane">
-    {{ section('Print Acceleration', 'print_acceleration') }}
-    {{ section('Maximum Acceleration', 'max_acceleration') }}
+    {{ section(_('Print Acceleration'), 'print_acceleration') }}
+    {{ section(_('Maximum Acceleration'), 'max_acceleration') }}
 </div>
-<div id="eeprom_advanced" class="tab-pane">{{ section('Advanced', 'advanced') }}</div>
-<div id="eeprom_autolevel" class="tab-pane">{{ section('Autolevel', 'autolevel') }}</div>
+<div id="eeprom_advanced" class="tab-pane">{{ section(_('Advanced'), 'advanced') }}</div>
+<div id="eeprom_autolevel"
+     class="tab-pane">{{ section(_('Autolevel'), 'autolevel') }}</div>
 <div id="eeprom_delta" class="tab-pane">
-    {{ section('Delta Configuration', 'delta') }}
+    {{ section(_('Delta Configuration'), 'delta') }}
 </div>
 <div id="eeprom_endstop" class="tab-pane">
-    {{ section('Endstop Offsets', 'endstop') }}
+    {{ section(_('Endstop Offsets'), 'endstop') }}
 </div>
-<div id="eeprom_feedrate" class="tab-pane">{{ section('Feedrate', 'feedrate') }}</div>
-<div id="eeprom_linear" class="tab-pane">{{ section('Linear Advance', 'linear') }}</div>
+<div id="eeprom_feedrate" class="tab-pane">{{ section(_('Feedrate'), 'feedrate') }}</div>
+<div id="eeprom_linear"
+     class="tab-pane">{{ section(_('Linear Advance'), 'linear') }}</div>
 <div id="eeprom_material" class="tab-pane">
-    {{ section('Filament Settings', 'filament') }}
-    {{ section('Filament Sensor Settings', 'filament_runout') }}
-    {{ section('Filament Change Settings', 'filament_change') }}
-    {{ section('Material Preset', 'material') }}
+    {{ section(_('Filament Settings'), 'filament') }}
+    {{ section(_('Filament Sensor Settings'), 'filament_runout') }}
+    {{ section(_('Filament Change Settings'), 'filament_change') }}
+    {{ section(_('Material Preset'), 'material') }}
 </div>
 <div id="eeprom_offset" class="tab-pane">
-    {{ section('Home Offset', 'home_offset') }}
-    {{ section('Probe Offset', 'probe_offset') }}
+    {{ section(_('Home Offset'), 'home_offset') }}
+    {{ section(_('Probe Offset'), 'probe_offset') }}
 </div>
 <div id="eeprom_pid" class="tab-pane">
-    {{ section('Hotend PID', 'hotend_pid') }}
-    {{ section('Hotend MPC', 'hotend_mpc') }}
-    {{ section('Bed PID', 'bed_pid') }}
+    {{ section(_('Hotend PID'), 'hotend_pid') }}
+    {{ section(_('Hotend MPC'), 'hotend_mpc') }}
+    {{ section(_('Bed PID'), 'bed_pid') }}
 </div>
-<div id="eeprom_steps" class="tab-pane">{{ section('Steps', 'steps') }}</div>
+<div id="eeprom_steps" class="tab-pane">{{ section(_('Steps'), 'steps') }}</div>
 <div id="eeprom_tmc" class="tab-pane">
-    {{ section('TMC Driver Current', 'tmc_current') }}
-    {{ section('TMC Hybrid Threshold', 'tmc_hybrid') }}
+    {{ section(_('TMC Driver Current'), 'tmc_current') }}
+    {{ section(_('TMC Hybrid Threshold'), 'tmc_hybrid') }}
 </div>
 <div id="eeprom_input" class="tab-pane">
-    {{ section('Input Shaping', 'input_shaping') }}
+    {{ section(_('Input Shaping'), 'input_shaping') }}
 </div>

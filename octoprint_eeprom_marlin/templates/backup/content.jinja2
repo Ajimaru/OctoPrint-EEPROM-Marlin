@@ -2,9 +2,9 @@
        class="table table-condensed">
     <thead>
         <tr>
-            <th style="width: 50%">Backup Name</th>
-            <th style="width: 25%">Time</th>
-            <th style="width: 25%">Actions</th>
+            <th style="width: 50%">{{ _("Backup Name") }}</th>
+            <th style="width: 25%">{{ _("Time") }}</th>
+            <th style="width: 25%">{{ _("Actions") }}</th>
         </tr>
     </thead>
     <tbody>
@@ -15,17 +15,17 @@
             <td>
                 <button data-bind="click: function(){ $parent.restore_backup(name) }, enable: $root.enableSave"
                         class="btn btn-small"
-                        title="Restore Backup">
+                        title="{{ _('Restore Backup') }}">
                     <i class="fas fa-fw fa-cloud-upload-alt"></i>
                 </button>
                 <button data-bind="click: function(){ $parent.delete_backup(name) }, enable: $root.enableSave"
                         class="btn btn-small btn-danger"
-                        title="Delete Backup">
+                        title="{{ _('Delete Backup') }}">
                     <i class="fa fa-fw fa-trash-o"></i>
                 </button>
                 <a data-bind="attr: {href: '/plugin/eeprom_marlin/download/' + name}, visible: $root.loginState.hasPermission($root.access.permissions.PLUGIN_EEPROM_MARLIN_READ)"
                    class="btn btn-small"
-                   title="Download Backup">
+                   title="{{ _('Download Backup') }}">
                     <i class="fa fa-fw fa-download"></i>
                 </a>
             </td>
@@ -34,5 +34,5 @@
     </tbody>
 </table>
 <div class="alert alert-info" data-bind="visible: backups().length <= 0">
-    <strong>Looks like there are no backups stored on the system. Why not create one now?</strong>
+    <strong>{{ _("Looks like there are no backups stored on the system. Why not create one now?") }}</strong>
 </div>

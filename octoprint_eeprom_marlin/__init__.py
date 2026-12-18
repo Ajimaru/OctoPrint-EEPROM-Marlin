@@ -29,7 +29,6 @@ class EEPROMMarlinPlugin(
     octoprint.plugin.StartupPlugin,
     octoprint.plugin.AssetPlugin,
     octoprint.plugin.TemplatePlugin,
-    octoprint.plugin.WizardPlugin,
     octoprint.plugin.SettingsPlugin,
     octoprint.plugin.SimpleApiPlugin,
     octoprint.plugin.BlueprintPlugin,
@@ -77,9 +76,6 @@ class EEPROMMarlinPlugin(
             css_assets += ["css/fontawesome5_stripped.css"]
 
         return {"js": ["js/eeprom_marlin.js"], "css": css_assets}
-
-    def is_wizard_required(self):
-        return False
 
     def get_template_configs(self):
         return [
@@ -285,6 +281,8 @@ class EEPROMMarlinPlugin(
                 "user": "Ajimaru",
                 "repo": "OctoPrint-EEPROM-Marlin",
                 "current": self._plugin_version,
+                # Pre-releases are offered only on the pre-release channel; its key must
+                # differ from the stable branch, or OctoPrint treats the channel as stable.
                 "stable_branch": {
                     "name": "Stable",
                     "branch": "master",
@@ -292,9 +290,9 @@ class EEPROMMarlinPlugin(
                 },
                 "prerelease_branches": [
                     {
-                        "name": "Release Candidate",
+                        "name": "Pre-release",
                         "branch": "pre-release",
-                        "commitish": ["pre-release", "master"],
+                        "commitish": ["master", "dev"],
                     }
                 ],
                 # update method: pip

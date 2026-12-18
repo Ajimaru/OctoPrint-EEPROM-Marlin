@@ -8,7 +8,7 @@
              data-bind="visible: {{ data_binding(name, key) }}() !== null">
             <div class="span6">
                 <label for="{{ name }}-{{ key }}" class="pull-right">
-                    {{ data["label"] }}
+                    {{ _(data["label"]) }}
                 </label>
             </div>
             <div class="span6">
@@ -52,7 +52,7 @@
     {% set input_id = "eeprom-" + key + "-" + ((range(1000) | random) | string) %}  {# TODO Can't join string and int #}
     <div class="row-fluid" data-bind="visible: {{ key }}() !== null">
         <div class="span6">
-            <label for="{{ input_id }}" class="pull-right">{{ data["label"] }}</label>
+            <label for="{{ input_id }}" class="pull-right">{{ _(data["label"]) }}</label>
         </div>
         <div class="span6">
             {% if data["type"] != "bool" %}

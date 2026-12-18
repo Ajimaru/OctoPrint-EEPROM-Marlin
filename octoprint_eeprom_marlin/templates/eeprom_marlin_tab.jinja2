@@ -7,7 +7,7 @@
                 <p>
                     EEPROM
                     <br>
-                    Editor
+                    {{ _("Editor") }}
                 </p>
             </div>
         </div>
@@ -16,18 +16,18 @@
                 <button class="btn" data-bind="click: load_eeprom, enable: enableLoad">
                     <i class="fa fa-fw fa-refresh"
                        data-bind="css: {'fa-spin': loading()}"></i>
-                    {{ _(" Load") }}
+                    {{ _("Load") }}
                 </button>
                 <button class="btn"
                         data-bind="click: save_eeprom, css: {'btn-primary': unsaved()}, enable: enableSave">
                     <i class="fas fa-fw"
                        data-bind="css: {'fa-refresh fa-spin': saving(), 'fa-save': !saving()}"></i>
-                    {{ _(" Save") }}
+                    {{ _("Save") }}
                 </button>
                 <button class="btn btn-danger"
                         data-bind="click: reset_eeprom, enable: enableReset">
                     <i class="fa fa-fw fa-eraser"></i>
-                    {{ _(" Reset") }}
+                    {{ _("Reset") }}
                 </button>
             </div>
             {% include "backup/controls.jinja2" %}
@@ -35,7 +35,8 @@
                 <button class="btn" data-bind="click: toggle_backup">
                     <i class="fas fa-fw"
                        data-bind="css: {'fa-cloud-download-alt': !backup_open(), 'fa-edit': backup_open()}"></i>
-                    <span data-bind="text: backup_open() ? '{{ _('EEPROM') }}' : '{{ _('Backup') }}'"></span>
+                    <span data-bind="visible: backup_open()">EEPROM</span>
+                    <span data-bind="visible: !backup_open()">{{ _("Backup") }}</span>
                 </button>
             </div>
         </div>

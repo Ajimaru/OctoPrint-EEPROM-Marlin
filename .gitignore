@@ -7,7 +7,4 @@ dist
 *.egg*
 .DS_Store
 *.zip
-.vscode
-*.workspace
-.sass-cache
 /.venv
