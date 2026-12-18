@@ -17,7 +17,7 @@
 function create_eeprom_observables(params, switches) {
     var result = {};
 
-    params.forEach(function (param, _switches) {
+    params.forEach(function (param) {
         result[param] = ko.observable();
     });
 
@@ -396,7 +396,7 @@ $(function () {
             self.saving(true);
             OctoPrint.simpleApiCommand("eeprom_marlin", "save", {
                 eeprom_data: self.eeprom_to_json()
-            }).done(function (_response) {
+            }).done(function () {
                 self.saving(false);
                 self.unsaved(false);
             });
