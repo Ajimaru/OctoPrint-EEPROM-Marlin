@@ -133,6 +133,17 @@ class Parser:
                             parameters[sw] = parameters.pop(keyed)
                             break
 
+        # Flag params ("M149 C") carry no value, so regex_parameter never sees them:
+        # a flag is true when its letter stands alone before any comment.
+        flags = [p for p, spec in params_spec.items() if spec.get("flag")]
+        if flags:
+            body = line[command_match.end() :].split(";", 1)[0]
+            for flag in flags:
+                if flag not in parameters:
+                    parameters[flag] = bool(
+                        re.search(rf"(?<![A-Za-z]){flag}(?![A-Za-z])", body)
+                    )
+
         return {
             "name": command_name,
             "command": command,

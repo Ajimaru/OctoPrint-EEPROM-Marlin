@@ -37,8 +37,15 @@ def _construct_command_from_params(name: str, cmd: str, params: dict) -> str:
         if value is None:
             continue
 
+        spec = DATA[name]["params"][param]
+        # Flags ("M149 C") are sent as the bare letter, and only when set
+        if spec.get("flag"):
+            if value is True:
+                command = f"{command} {param}"
+            continue
+
         # Check the command type, and map boolean back to 0/1
-        if DATA[name]["params"][param]["type"] == "bool":
+        if spec["type"] == "bool":
             value = "1" if value is True else "0"
         else:
             value = str(value)

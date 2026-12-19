@@ -273,3 +273,80 @@ class DataTestCase(unittest.TestCase):
             ),
             ["M593 X F57.0 D0.25", "M593 Y F38.5 D0.15"],
         )
+
+    def test_temperature_units_flags(self):
+        """M149 reports the unit as a bare letter and is sent back the same way."""
+        plugin = mock.Mock()
+        eeprom_parser = parser.Parser(plugin)
+
+        parsed = eeprom_parser.parse_eeprom_data("echo:  M149 C ; Units in Celsius")
+        self.assertEqual(parsed["params"], {"C": True, "F": False, "K": False})
+
+        parsed = eeprom_parser.parse_eeprom_data("echo:  M149 K")
+        self.assertEqual(parsed["params"], {"C": False, "F": False, "K": True})
+
+        eeprom_data = data.EEPROMData(plugin)
+        eeprom_data.from_parser(
+            eeprom_parser.parse_eeprom_data("echo:  M149 F ; Units in Fahrenheit")
+        )
+        self.assertEqual(
+            util.construct_command(
+                eeprom_data.to_dict()["temperature_units"], "temperature_units"
+            ),
+            ["M149 F"],
+        )
+
+    def test_backlash_and_motor_current(self):
+        """M425 and M907 round-trip through parser, data and command building."""
+        plugin = mock.Mock()
+        eeprom_parser = parser.Parser(plugin)
+        eeprom_data = data.EEPROMData(plugin)
+
+        for line in [
+            "echo:  M425 F1.00 S0.00 X0.10 Y0.10 Z0.05",
+            "echo:  M907 X800 Y800 Z1000 E900 B700",
+        ]:
+            eeprom_data.from_parser(eeprom_parser.parse_eeprom_data(line))
+
+        result = eeprom_data.to_dict()
+        self.assertEqual(
+            util.construct_command(result["backlash"], "backlash"),
+            ["M425 F1.0 S0.0 X0.1 Y0.1 Z0.05"],
+        )
+        self.assertEqual(
+            util.construct_command(result["motor_current"], "motor_current"),
+            ["M907 X800.0 Y800.0 Z1000.0 E900.0 B700.0"],
+        )
+
+    def test_bool_params_without_flag_keep_values(self):
+        """Ordinary bool params still go out as 0/1, flags only touch M149."""
+        plugin = mock.Mock()
+        eeprom_parser = parser.Parser(plugin)
+        eeprom_data = data.EEPROMData(plugin)
+        eeprom_data.from_parser(eeprom_parser.parse_eeprom_data("echo:  M412 S1 H0"))
+
+        self.assertEqual(
+            util.construct_command(
+                eeprom_data.to_dict()["filament_runout"], "filament_runout"
+            ),
+            ["M412 H0 S1"],
+        )
+
+    def test_temperature_units_saved_from_ui(self):
+        """A unit ticked in the UI goes out as its bare letter."""
+        eeprom_data = data.EEPROMData(mock.Mock())
+        eeprom_data.from_list(
+            [
+                {
+                    "name": "temperature_units",
+                    "command": "M149",
+                    "params": {"C": False, "F": False, "K": True},
+                }
+            ]
+        )
+        self.assertEqual(
+            util.construct_command(
+                eeprom_data.to_dict()["temperature_units"], "temperature_units"
+            ),
+            ["M149 K"],
+        )

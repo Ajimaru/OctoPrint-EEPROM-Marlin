@@ -289,10 +289,12 @@ ALL_DATA_STRUCTURE = {
     },
     "temperature_units": {
         "command": "M149",
+        # Marlin reports and takes the unit as a bare letter ("M149 C"): "flag" params
+        # are true when their letter is present and are sent without a value.
         "params": {
-            "C": {"type": "bool", "label": N_("Celsius")},
-            "F": {"type": "bool", "label": N_("Fahrenheit")},
-            "K": {"type": "bool", "label": N_("Kelvin")},
+            "C": {"type": "bool", "flag": True, "label": N_("Celsius")},
+            "F": {"type": "bool", "flag": True, "label": N_("Fahrenheit")},
+            "K": {"type": "bool", "flag": True, "label": N_("Kelvin")},
         },
         "name": "Temperature Units",
         "link": "https://marlinfw.org/docs/gcode/M149.html",

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OctoPrint-EEPROM-Marlin 4.0.0.9.dev5\n"
 "Report-Msgid-Bugs-To: i18n@octoprint.org\n"
-"POT-Creation-Date: 2026-12-05 08:48+0100\n"
+"POT-Creation-Date: 2026-12-19 16:17+0100\n"
 "PO-Revision-Date: 2026-12-04 16:17+0100\n"
 "Last-Translator: Ajimaru\n"
 "Language: de\n"
@@ -19,397 +19,397 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: octoprint_eeprom_marlin/data.py:30
+#: octoprint_eeprom_marlin/data.py:33
 msgid "X Steps"
 msgstr "X-Schritte"
 
-#: octoprint_eeprom_marlin/data.py:31
+#: octoprint_eeprom_marlin/data.py:34
 msgid "Y Steps"
 msgstr "Y-Schritte"
 
-#: octoprint_eeprom_marlin/data.py:32
+#: octoprint_eeprom_marlin/data.py:35
 msgid "Z Steps"
 msgstr "Z-Schritte"
 
-#: octoprint_eeprom_marlin/data.py:33
+#: octoprint_eeprom_marlin/data.py:36
 msgid "E Steps"
 msgstr "E-Schritte"
 
-#: octoprint_eeprom_marlin/data.py:42
+#: octoprint_eeprom_marlin/data.py:45
 msgid "X axis"
 msgstr "X-Achse"
 
-#: octoprint_eeprom_marlin/data.py:43
+#: octoprint_eeprom_marlin/data.py:46
 msgid "Y axis"
 msgstr "Y-Achse"
 
-#: octoprint_eeprom_marlin/data.py:44
+#: octoprint_eeprom_marlin/data.py:47
 msgid "Z axis"
 msgstr "Z-Achse"
 
-#: octoprint_eeprom_marlin/data.py:45
+#: octoprint_eeprom_marlin/data.py:48
 msgid "E axis"
 msgstr "E-Achse"
 
-#: octoprint_eeprom_marlin/data.py:56
+#: octoprint_eeprom_marlin/data.py:59
 msgid "X maximum acceleration"
 msgstr "Max. Beschleunigung X"
 
-#: octoprint_eeprom_marlin/data.py:61
+#: octoprint_eeprom_marlin/data.py:64
 msgid "Y maximum acceleration"
 msgstr "Max. Beschleunigung Y"
 
-#: octoprint_eeprom_marlin/data.py:66
+#: octoprint_eeprom_marlin/data.py:69
 msgid "Z maximum acceleration"
 msgstr "Max. Beschleunigung Z"
 
-#: octoprint_eeprom_marlin/data.py:71
+#: octoprint_eeprom_marlin/data.py:74
 msgid "E maximum acceleration"
 msgstr "Max. Beschleunigung E"
 
-#: octoprint_eeprom_marlin/data.py:84
+#: octoprint_eeprom_marlin/data.py:87
 msgid "Printing acceleration"
 msgstr "Druckbeschleunigung"
 
-#: octoprint_eeprom_marlin/data.py:89
+#: octoprint_eeprom_marlin/data.py:92
 msgid "Retract acceleration"
 msgstr "Retract-Beschleunigung"
 
-#: octoprint_eeprom_marlin/data.py:92
+#: octoprint_eeprom_marlin/data.py:95
 msgid "Travel acceleration"
 msgstr "Leerfahrt-Beschleunigung"
 
-#: octoprint_eeprom_marlin/data.py:100
+#: octoprint_eeprom_marlin/data.py:103
 msgid "Z probe X offset"
 msgstr "Z-Sonde X-Offset"
 
-#: octoprint_eeprom_marlin/data.py:101
+#: octoprint_eeprom_marlin/data.py:104
 msgid "Z probe Y offset"
 msgstr "Z-Sonde Y-Offset"
 
-#: octoprint_eeprom_marlin/data.py:102
+#: octoprint_eeprom_marlin/data.py:105
 msgid "Z probe Z offset"
 msgstr "Z-Sonde Z-Offset"
 
-#: octoprint_eeprom_marlin/data.py:110
+#: octoprint_eeprom_marlin/data.py:113
 msgid "X home offset"
 msgstr "X-Home-Offset"
 
-#: octoprint_eeprom_marlin/data.py:111
+#: octoprint_eeprom_marlin/data.py:114
 msgid "Y home offset"
 msgstr "Y-Home-Offset"
 
-#: octoprint_eeprom_marlin/data.py:112
+#: octoprint_eeprom_marlin/data.py:115
 msgid "Z home offset"
 msgstr "Z-Home-Offset"
 
-#: octoprint_eeprom_marlin/data.py:120
+#: octoprint_eeprom_marlin/data.py:123
 msgid "Adjustment for X"
 msgstr "Anpassung für X"
 
-#: octoprint_eeprom_marlin/data.py:121
+#: octoprint_eeprom_marlin/data.py:124
 msgid "Adjustment for Y"
 msgstr "Anpassung für Y"
 
-#: octoprint_eeprom_marlin/data.py:122
+#: octoprint_eeprom_marlin/data.py:125
 msgid "Adjustment for Z"
 msgstr "Anpassung für Z"
 
-#: octoprint_eeprom_marlin/data.py:130
+#: octoprint_eeprom_marlin/data.py:133
 msgid "Diagonal rod"
 msgstr "Diagonalstange"
 
-#: octoprint_eeprom_marlin/data.py:131
+#: octoprint_eeprom_marlin/data.py:134
 msgid "Delta radius"
 msgstr "Delta-Radius"
 
-#: octoprint_eeprom_marlin/data.py:132
+#: octoprint_eeprom_marlin/data.py:135
 msgid "Delta height"
 msgstr "Delta-Höhe"
 
-#: octoprint_eeprom_marlin/data.py:133
+#: octoprint_eeprom_marlin/data.py:136
 msgid "Segments per second"
 msgstr "Segmente pro Sekunde"
 
-#: octoprint_eeprom_marlin/data.py:134
+#: octoprint_eeprom_marlin/data.py:137
 msgid "Alpha (Tower 1) angle trim"
 msgstr "Winkelkorrektur Alpha (Turm 1)"
 
-#: octoprint_eeprom_marlin/data.py:135
+#: octoprint_eeprom_marlin/data.py:138
 msgid "Beta (Tower 2) angle trim"
 msgstr "Winkelkorrektur Beta (Turm 2)"
 
-#: octoprint_eeprom_marlin/data.py:136
+#: octoprint_eeprom_marlin/data.py:139
 msgid "Gamma (Tower 3) angle trim"
 msgstr "Winkelkorrektur Gamma (Turm 3)"
 
-#: octoprint_eeprom_marlin/data.py:137
+#: octoprint_eeprom_marlin/data.py:140
 msgid "Alpha (Tower 1) diagonal rod trim"
 msgstr "Diagonalstangen-Korrektur Alpha (Turm 1)"
 
-#: octoprint_eeprom_marlin/data.py:138
+#: octoprint_eeprom_marlin/data.py:141
 msgid "Beta (Tower 2) diagonal rod trim"
 msgstr "Diagonalstangen-Korrektur Beta (Turm 2)"
 
-#: octoprint_eeprom_marlin/data.py:139
+#: octoprint_eeprom_marlin/data.py:142
 msgid "Gamma (Tower 3) diagonal rod trim"
 msgstr "Diagonalstangen-Korrektur Gamma (Turm 3)"
 
-#: octoprint_eeprom_marlin/data.py:146
+#: octoprint_eeprom_marlin/data.py:149
 msgid "K factor"
 msgstr "K-Faktor"
 
-#: octoprint_eeprom_marlin/data.py:154
+#: octoprint_eeprom_marlin/data.py:157
 msgid "Filament Diameter"
 msgstr "Filamentdurchmesser"
 
-#: octoprint_eeprom_marlin/data.py:163
+#: octoprint_eeprom_marlin/data.py:166
 msgid "Hotend kP"
 msgstr "Hotend kP"
 
-#: octoprint_eeprom_marlin/data.py:164
+#: octoprint_eeprom_marlin/data.py:167
 msgid "Hotend kI"
 msgstr "Hotend kI"
 
-#: octoprint_eeprom_marlin/data.py:165
+#: octoprint_eeprom_marlin/data.py:168
 msgid "Hotend kD"
 msgstr "Hotend kD"
 
-#: octoprint_eeprom_marlin/data.py:174
+#: octoprint_eeprom_marlin/data.py:177
 msgid "Bed kP"
 msgstr "Bett kP"
 
-#: octoprint_eeprom_marlin/data.py:175
+#: octoprint_eeprom_marlin/data.py:178
 msgid "Bed kI"
 msgstr "Bett kI"
 
-#: octoprint_eeprom_marlin/data.py:176
+#: octoprint_eeprom_marlin/data.py:179
 msgid "Bed kD"
 msgstr "Bett kD"
 
-#: octoprint_eeprom_marlin/data.py:186
+#: octoprint_eeprom_marlin/data.py:189
 msgid "Ambient heat transfer coefficient (no fan)"
 msgstr "Wärmeübergangskoeffizient Umgebung (ohne Lüfter)"
 
-#: octoprint_eeprom_marlin/data.py:188
+#: octoprint_eeprom_marlin/data.py:191
 msgid "Heatblock capacity"
 msgstr "Wärmekapazität Heizblock"
 
-#: octoprint_eeprom_marlin/data.py:191
+#: octoprint_eeprom_marlin/data.py:194
 msgid "Ambient heat transfer coefficient (fan on full)."
 msgstr "Wärmeübergangskoeffizient Umgebung (Lüfter auf voll)."
 
-#: octoprint_eeprom_marlin/data.py:195
+#: octoprint_eeprom_marlin/data.py:198
 msgid "Filament heat capacity"
 msgstr "Wärmekapazität Filament"
 
-#: octoprint_eeprom_marlin/data.py:198
+#: octoprint_eeprom_marlin/data.py:201
 msgid "Heater power"
 msgstr "Heizleistung"
 
-#: octoprint_eeprom_marlin/data.py:199
+#: octoprint_eeprom_marlin/data.py:202
 msgid "Sensor responsiveness"
 msgstr "Sensor-Ansprechverhalten"
 
-#: octoprint_eeprom_marlin/data.py:208
+#: octoprint_eeprom_marlin/data.py:211
 msgid "Minimum segment time"
 msgstr "Minimale Segmentzeit"
 
-#: octoprint_eeprom_marlin/data.py:209
+#: octoprint_eeprom_marlin/data.py:212
 msgid "E max jerk"
 msgstr "E max. Jerk"
 
-#: octoprint_eeprom_marlin/data.py:210
+#: octoprint_eeprom_marlin/data.py:213
 msgid "Junction Deviation"
 msgstr "Junction Deviation"
 
-#: octoprint_eeprom_marlin/data.py:213
+#: octoprint_eeprom_marlin/data.py:216
 msgid "Minimum feedrate for print moves"
 msgstr "Minimaler Vorschub für Druckbewegungen"
 
-#: octoprint_eeprom_marlin/data.py:218
+#: octoprint_eeprom_marlin/data.py:221
 msgid "Minimum feedrate for travel moves"
 msgstr "Minimaler Vorschub für Leerfahrten"
 
-#: octoprint_eeprom_marlin/data.py:221
+#: octoprint_eeprom_marlin/data.py:224
 msgid "X max jerk"
 msgstr "X max. Jerk"
 
-#: octoprint_eeprom_marlin/data.py:222
+#: octoprint_eeprom_marlin/data.py:225
 msgid "Y max jerk"
 msgstr "Y max. Jerk"
 
-#: octoprint_eeprom_marlin/data.py:223
+#: octoprint_eeprom_marlin/data.py:226
 msgid "Z max jerk"
 msgstr "Z max. Jerk"
 
-#: octoprint_eeprom_marlin/data.py:231
+#: octoprint_eeprom_marlin/data.py:234
 #: octoprint_eeprom_marlin/templates/sub/info.jinja2:53
 msgid "Enabled"
 msgstr "Aktiviert"
 
-#: octoprint_eeprom_marlin/data.py:232
+#: octoprint_eeprom_marlin/data.py:235
 msgid "Z fade height"
 msgstr "Z-Fade-Höhe"
 
-#: octoprint_eeprom_marlin/data.py:240
+#: octoprint_eeprom_marlin/data.py:243
 msgid "Hotend temperature"
 msgstr "Hotend-Temperatur"
 
-#: octoprint_eeprom_marlin/data.py:241
+#: octoprint_eeprom_marlin/data.py:244
 msgid "Bed temperature"
 msgstr "Betttemperatur"
 
-#: octoprint_eeprom_marlin/data.py:242
+#: octoprint_eeprom_marlin/data.py:245
 msgid "Fan speed"
 msgstr "Lüftergeschwindigkeit"
 
-#: octoprint_eeprom_marlin/data.py:249
+#: octoprint_eeprom_marlin/data.py:252
 msgid "Load length"
 msgstr "Ladelänge"
 
-#: octoprint_eeprom_marlin/data.py:250
+#: octoprint_eeprom_marlin/data.py:253
 msgid "Unload length"
 msgstr "Entladelänge"
 
-#: octoprint_eeprom_marlin/data.py:258
+#: octoprint_eeprom_marlin/data.py:261
 msgid "Runout Distance"
 msgstr "Runout-Distanz"
 
-#: octoprint_eeprom_marlin/data.py:259
+#: octoprint_eeprom_marlin/data.py:262
 msgid "Enable host handling of filament runout"
 msgstr "Filament-Runout durch den Host behandeln"
 
-#: octoprint_eeprom_marlin/data.py:260
+#: octoprint_eeprom_marlin/data.py:263
 msgid "Enable filament runout sensor"
 msgstr "Filament-Runout-Sensor aktivieren"
 
-#: octoprint_eeprom_marlin/data.py:268
+#: octoprint_eeprom_marlin/data.py:271
 msgid "Current for E0 Stepper"
 msgstr "Strom für E0-Schrittmotor"
 
-#: octoprint_eeprom_marlin/data.py:269
+#: octoprint_eeprom_marlin/data.py:272
 msgid "Current for X Stepper"
 msgstr "Strom für X-Schrittmotor"
 
-#: octoprint_eeprom_marlin/data.py:270
+#: octoprint_eeprom_marlin/data.py:273
 msgid "Current for Y Stepper"
 msgstr "Strom für Y-Schrittmotor"
 
-#: octoprint_eeprom_marlin/data.py:271
+#: octoprint_eeprom_marlin/data.py:274
 msgid "Current for Z Stepper"
 msgstr "Strom für Z-Schrittmotor"
 
-#: octoprint_eeprom_marlin/data.py:279
+#: octoprint_eeprom_marlin/data.py:282
 msgid "Hybrid Threshold for X axis"
 msgstr "Hybrid-Schwelle für die X-Achse"
 
-#: octoprint_eeprom_marlin/data.py:280
+#: octoprint_eeprom_marlin/data.py:283
 msgid "Hybrid Threshold for Y axis"
 msgstr "Hybrid-Schwelle für die Y-Achse"
 
-#: octoprint_eeprom_marlin/data.py:281
+#: octoprint_eeprom_marlin/data.py:284
 msgid "Hybrid Threshold for Z axis"
 msgstr "Hybrid-Schwelle für die Z-Achse"
 
-#: octoprint_eeprom_marlin/data.py:282
+#: octoprint_eeprom_marlin/data.py:285
 msgid "Hybrid Threshold for E axis"
 msgstr "Hybrid-Schwelle für die E-Achse"
 
-#: octoprint_eeprom_marlin/data.py:290
+#: octoprint_eeprom_marlin/data.py:295
 msgid "Celsius"
 msgstr "Celsius"
 
-#: octoprint_eeprom_marlin/data.py:291
+#: octoprint_eeprom_marlin/data.py:296
 msgid "Fahrenheit"
 msgstr "Fahrenheit"
 
-#: octoprint_eeprom_marlin/data.py:292
+#: octoprint_eeprom_marlin/data.py:297
 msgid "Kelvin"
 msgstr "Kelvin"
 
-#: octoprint_eeprom_marlin/data.py:300
+#: octoprint_eeprom_marlin/data.py:305
 msgid "X motor current"
 msgstr "Motorstrom X"
 
-#: octoprint_eeprom_marlin/data.py:301
+#: octoprint_eeprom_marlin/data.py:306
 msgid "Y motor current"
 msgstr "Motorstrom Y"
 
-#: octoprint_eeprom_marlin/data.py:302
+#: octoprint_eeprom_marlin/data.py:307
 msgid "Z motor current"
 msgstr "Motorstrom Z"
 
-#: octoprint_eeprom_marlin/data.py:303
+#: octoprint_eeprom_marlin/data.py:308
 msgid "E motor current"
 msgstr "Motorstrom E"
 
-#: octoprint_eeprom_marlin/data.py:304
+#: octoprint_eeprom_marlin/data.py:309
 msgid "Bed motor current"
 msgstr "Motorstrom Bett"
 
-#: octoprint_eeprom_marlin/data.py:312
+#: octoprint_eeprom_marlin/data.py:317
 msgid "Backlash correction factor"
 msgstr "Backlash-Korrekturfaktor"
 
-#: octoprint_eeprom_marlin/data.py:313
+#: octoprint_eeprom_marlin/data.py:318
 msgid "Backlash smoothing mm"
 msgstr "Backlash-Glättung mm"
 
-#: octoprint_eeprom_marlin/data.py:314
+#: octoprint_eeprom_marlin/data.py:319
 msgid "X backlash distance"
 msgstr "X-Backlash-Distanz"
 
-#: octoprint_eeprom_marlin/data.py:315
+#: octoprint_eeprom_marlin/data.py:320
 msgid "Y backlash distance"
 msgstr "Y-Backlash-Distanz"
 
-#: octoprint_eeprom_marlin/data.py:316
+#: octoprint_eeprom_marlin/data.py:321
 msgid "Z backlash distance"
 msgstr "Z-Backlash-Distanz"
 
-#: octoprint_eeprom_marlin/data.py:324
+#: octoprint_eeprom_marlin/data.py:329
 msgid "Damping Frequency"
 msgstr "Dämpfungsfrequenz"
 
-#: octoprint_eeprom_marlin/data.py:325
+#: octoprint_eeprom_marlin/data.py:330
 msgid "Zeta / Damping Factor"
 msgstr "Zeta / Dämpfungsfaktor"
 
-#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:408
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:430
 msgid "This will reset the EEPROM settings to factory defaults."
 msgstr ""
 "Damit werden die EEPROM-Einstellungen auf Werkseinstellungen "
 "zurückgesetzt."
 
-#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:413
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:435
 #: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:30
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:452
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:474
 msgid "Error deleting a backup"
 msgstr "Fehler beim Löschen eines Backups"
 
-#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:494
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:516
 msgid "Error creating a backup"
 msgstr "Fehler beim Erstellen eines Backups"
 
-#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:501
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:523
 msgid "Backup created successfully"
 msgstr "Backup erfolgreich erstellt"
 
-#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:526
-#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:586
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:548
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:608
 msgid "Error restoring backup"
 msgstr "Fehler beim Wiederherstellen des Backups"
 
-#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:533
-#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:593
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:555
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:615
 msgid "Backup restored successfully"
 msgstr "Backup erfolgreich wiederhergestellt"
 
-#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:534
+#: octoprint_eeprom_marlin/static/js/eeprom_marlin.js:556
 #, python-format
 msgid "Restored %(name)s"
 msgstr "%(name)s wiederhergestellt"
@@ -807,6 +807,21 @@ msgstr "TMC-Hybrid-Schwelle"
 #: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:42
 msgid "Input Shaping"
 msgstr "Input Shaping"
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:70
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:45
+msgid "Backlash Compensation"
+msgstr "Backlash-Kompensation"
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:73
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:48
+msgid "Motor Current"
+msgstr "Motorstrom"
+
+#: octoprint_eeprom_marlin/templates/sub/tab-content.jinja2:76
+#: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:52
+msgid "Temperature Units"
+msgstr "Temperatureinheit"
 
 #: octoprint_eeprom_marlin/templates/sub/tab-sidebar.jinja2:3
 msgid "Firmware Info"

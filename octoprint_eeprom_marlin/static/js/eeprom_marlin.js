@@ -147,6 +147,28 @@ $(function () {
 
             eeprom.input_shaping = create_eeprom_observables(["D", "F"], ["X", "Y"]);
 
+            eeprom.backlash = create_eeprom_observables(["F", "S", "X", "Y", "Z"]);
+
+            eeprom.motor_current = create_eeprom_observables(["B", "E", "X", "Y", "Z"]);
+
+            eeprom.temperature_units = create_eeprom_observables(["C", "F", "K"]);
+            // Marlin keeps one unit: ticking one clears the others.
+            ["C", "F", "K"].forEach(function (unit) {
+                eeprom.temperature_units[unit].subscribe(function (value) {
+                    if (value !== true) {
+                        return;
+                    }
+                    ["C", "F", "K"].forEach(function (other) {
+                        if (
+                            other !== unit &&
+                            eeprom.temperature_units[other]() === true
+                        ) {
+                            eeprom.temperature_units[other](false);
+                        }
+                    });
+                });
+            });
+
             return eeprom;
         })();
 

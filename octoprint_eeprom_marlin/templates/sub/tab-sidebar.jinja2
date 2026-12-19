@@ -41,4 +41,14 @@
     <li data-bind="visible: eeprom.input_shaping.visible">
         <a data-toggle="tab" href="#eeprom_input">{{ _("Input Shaping") }}</a>
     </li>
+    <li data-bind="visible: eeprom.backlash.visible">
+        <a data-toggle="tab" href="#eeprom_backlash">{{ _("Backlash Compensation") }}</a>
+    </li>
+    <li data-bind="visible: eeprom.motor_current.visible">
+        <a data-toggle="tab" href="#eeprom_motor_current">{{ _("Motor Current") }}</a>
+    </li>
+    <li data-bind="visible: eeprom.temperature_units.visible">
+        <a data-toggle="tab"
+           href="#eeprom_temperature_units">{{ _("Temperature Units") }}</a>
+    </li>
 </ul>
