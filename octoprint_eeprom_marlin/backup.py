@@ -76,10 +76,9 @@ class BackupHandler:
 
     def get_backups(self, quick=True, scan=False):
         """
-        Find all backups registered in the system
-        if reload is true, scans folder & regenerates metadata - this could be a performance hit
-        otherwise checks metadata file on disk, doesn't scan folder
-        :return: list: list of backup names
+        Find all backups registered in the system if reload is true, scans folder &
+        regenerates metadata - this could be a performance hit otherwise checks metadata
+        file on disk, doesn't scan folder :return: list: list of backup names
         """
         if quick and not scan and isinstance(self.metadata, MetaData):
             # Return what we already have in memory
@@ -111,8 +110,8 @@ class BackupHandler:
             backups = self._scan_backup_folder()
             meta = []
             for backup in backups:
-                # This reads *every* backup to find it's time
-                # So it is not ever going to be called, unless the metadata file goes missing
+                # This reads *every* backup to find it's time So it is not ever going to
+                # be called, unless the metadata file goes missing
                 backup_data = self.read_backup(backup)
                 name = backup_data["name"]
                 time = backup_data["time"]
@@ -223,8 +222,8 @@ class BackupHandler:
 
     def validate_backup(self, name):
         """
-        This does some basic checking that required items such as name, date & version exist
-        :return: bool: if the backup is valid
+        This does some basic checking that required items such as name, date & version
+        exist :return: bool: if the backup is valid
         """
         return self._perform_validate(self.read_backup(name))
 

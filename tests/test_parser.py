@@ -59,7 +59,8 @@ class ParserTestCase(unittest.TestCase):
                 "command": "M201",
                 "params": {"X": 2000.0, "Y": 2000.0, "Z": 10.0, "E": 74.0},
             },
-            "echo:; Acceleration (units/s2): P<print_accel> R<retract_accel> T<travel_accel>": None,
+            "echo:; Acceleration (units/s2): P<print_accel> R<retract_accel> "
+            "T<travel_accel>": None,
             "echo: M204 P850.0 R1000.0 T300.0 S300.0": {
                 "name": "print_acceleration",
                 "command": "M204",
@@ -116,7 +117,9 @@ class ParserTestCase(unittest.TestCase):
                 "command": "M900",
                 "params": {"K": 0.01},
             },
-            "echo:; Advanced: B<min_segment_time_us> S<min_feedrate> T<min_travel_feedrate> X<max_x_jerk> Y<max_y_jerk> Z<max_z_jerk> E<max_e_jerk>": None,
+            "echo:; Advanced: B<min_segment_time_us> S<min_feedrate> "
+            "T<min_travel_feedrate> X<max_x_jerk> Y<max_y_jerk> Z<max_z_jerk> "
+            "E<max_e_jerk>": None,
             "echo: M205 B19999.9 S0.0 T0.0 X10.0 Y10.0 Z0.3 E5.0 J0.0": {
                 "name": "advanced",
                 "command": "M205",
