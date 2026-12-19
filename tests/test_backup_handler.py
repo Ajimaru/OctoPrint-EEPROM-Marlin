@@ -1,0 +1,144 @@
+"""BackupHandler on a real data folder: restarts, broken metadata, rescans and errors."""
+
+# pylint: disable=protected-access,redefined-outer-name
+
+import json
+import os
+from unittest import mock
+
+import pytest
+
+from octoprint_eeprom_marlin import backup
+
+EEPROM = {"steps": {"command": "M92", "params": {"X": 80.0}}}
+
+
+class FakePlugin:
+    def __init__(self, folder):
+        self.folder = str(folder)
+        self._settings = mock.Mock()
+        self._logger = mock.Mock()
+
+    def get_plugin_data_folder(self):
+        return self.folder
+
+
+@pytest.fixture
+def plugin(tmp_path):
+    return FakePlugin(tmp_path)
+
+
+def metadata_path(plugin):
+    return os.path.join(plugin.folder, backup.METADATA_FILENAME)
+
+
+def test_restart_reads_the_metadata_from_disk(plugin):
+    first = backup.BackupHandler(plugin)
+    first.create_backup("one", EEPROM, backup_time="2024-01-01 10:00:00")
+
+    second = backup.BackupHandler(plugin)
+
+    assert second.get_backups(quick=True) == [
+        {"name": "one", "time": "2024-01-01 10:00:00"}
+    ]
+    assert second.metadata.get_backup_time("one") == "2024-01-01 10:00:00"
+    assert second.metadata.get_backup_time("other") is None
+
+
+@pytest.mark.parametrize(
+    "content",
+    [{"version": 1}, {"backups": []}, {"version": 1, "backups": "not a list"}],
+)
+def test_invalid_metadata_is_rebuilt_from_the_folder(plugin, content):
+    handler = backup.BackupHandler(plugin)
+    handler.create_backup("kept", EEPROM, backup_time="2024-02-02 12:00:00")
+    with open(metadata_path(plugin), "w", encoding="utf-8") as f:
+        json.dump(content, f)
+
+    rebuilt = backup.BackupHandler(plugin)
+
+    assert rebuilt.get_backups() == [{"name": "kept", "time": "2024-02-02 12:00:00"}]
+    plugin._logger.warning.assert_called_with("Metadata was invalid, re-creating")
+
+
+def test_missing_metadata_is_rebuilt_from_the_folder(plugin):
+    handler = backup.BackupHandler(plugin)
+    handler.create_backup("a", EEPROM, backup_time="t1")
+    handler.create_backup("b", EEPROM, backup_time="t2")
+    os.remove(metadata_path(plugin))
+
+    rebuilt = backup.BackupHandler(plugin)
+
+    assert sorted(b["name"] for b in rebuilt.get_backups()) == ["a", "b"]
+
+
+def test_unreadable_metadata_is_logged_and_raised(plugin):
+    backup.BackupHandler(plugin)
+    with open(metadata_path(plugin), "w", encoding="utf-8") as f:
+        f.write("{not json")
+
+    with pytest.raises(json.JSONDecodeError):
+        backup.BackupHandler(plugin)
+
+    plugin._logger.error.assert_called_with("Unknown error reading metadata")
+
+
+def test_validate_backup(plugin):
+    handler = backup.BackupHandler(plugin)
+    handler.create_backup("valid", EEPROM)
+
+    assert handler.validate_backup("valid") is True
+    assert backup.BackupHandler._perform_validate({"name": "x"}) is False
+
+
+def test_delete_error_is_logged_and_raised(plugin):
+    handler = backup.BackupHandler(plugin)
+    handler.create_backup("locked", EEPROM)
+
+    with mock.patch("os.remove", side_effect=PermissionError("read-only")):
+        with pytest.raises(PermissionError):
+            handler.delete_backup("locked")
+
+    assert handler.get_backups() == [
+        {"name": "locked", "time": handler.metadata.get_backup_time("locked")}
+    ]
+    plugin._logger.exception.assert_called_once()
+
+
+def test_delete_keeps_the_other_backups(plugin):
+    handler = backup.BackupHandler(plugin)
+    handler.create_backup("first", EEPROM, backup_time="t1")
+    handler.create_backup("second", EEPROM, backup_time="t2")
+
+    handler.delete_backup("first")
+
+    assert handler.get_backups() == [{"name": "second", "time": "t2"}]
+
+
+@pytest.mark.parametrize("name", ["../outside", "sub/dir", "bad\x00name"])
+def test_names_outside_the_backup_folder_are_rejected(plugin, name):
+    handler = backup.BackupHandler(plugin)
+
+    with pytest.raises(backup.BackupMissingError):
+        handler.read_backup(name)
+
+
+def test_creating_an_existing_backup_folder_is_logged(plugin):
+    handler = backup.BackupHandler(plugin)
+
+    handler.create_backup_path()
+
+    plugin._logger.error.assert_called_once_with(
+        "Tried to create backup path but it already existed"
+    )
+
+
+def test_metadata_backup_path_lookup(plugin, tmp_path):
+    (tmp_path / "present.json").write_text("{}")
+    metadata = backup.MetaData(
+        str(tmp_path / "meta.json"), {"version": 1, "backups": []}, str(tmp_path)
+    )
+
+    assert metadata.get_backup_path("present.json") == str(tmp_path / "present.json")
+    with pytest.raises(backup.BackupMissingError):
+        metadata.get_backup_path("absent.json")
