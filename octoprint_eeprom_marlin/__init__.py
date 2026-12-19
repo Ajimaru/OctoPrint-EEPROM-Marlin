@@ -5,7 +5,8 @@ __copyright__ = (
 import json
 
 # Originally by Anderson Silva, development taken over by Charlie Powell in September 2020
-# Vast majority of the work here is by Charlie Powell, for full details see the git history.
+# Vast majority of the work here is by Charlie Powell, for full details see the git
+# history.
 from copy import deepcopy
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as _pkg_version
@@ -101,9 +102,10 @@ class EEPROMMarlinPlugin(
         }
 
     def is_template_autoescaped(self):
-        # Without this OctoPrint wraps the templates in "autoesc false" and logs a warning on
-        # every start; OctoPrint 2.1 enforces autoescaping anyway. The templates output only
-        # _() strings, macros and plain-text labels/names from data.py and contributors.py.
+        # Without this OctoPrint wraps the templates in "autoesc false" and logs a warning
+        # on every start; OctoPrint 2.1 enforces autoescaping anyway. The templates output
+        # only _() strings, macros and plain-text labels/names from data.py and
+        # contributors.py.
         return True
 
     # Settings handling - see settings submodule
@@ -230,13 +232,15 @@ class EEPROMMarlinPlugin(
         self, comm, phase, cmd, params, tags=None, *args, **kwargs
     ):
         if cmd.upper() == "EEPROM_DEBUG":
-            # Trigger data collection manually using @EEPROM_DEBUG, for sending test files at the parser
-            # Useful for virtual printer testing, where the responses are not implemented.
+            # Trigger data collection manually using @EEPROM_DEBUG, for sending test files
+            # at the parser Useful for virtual printer testing, where the responses are
+            # not implemented.
             self.collecting_eeprom = True
 
         if cmd.upper() == "EEPROM_STATS_DEBUG":
-            # Trigger stats data collection manually using @EEPROM_STATS_DEBUG, for sending test files at the parser
-            # Useful for virtual printer testing, where the responses are not implemented.
+            # Trigger stats data collection manually using @EEPROM_STATS_DEBUG, for
+            # sending test files at the parser Useful for virtual printer testing, where
+            # the responses are not implemented.
             self.collecting_stats = True
 
     def get_additional_permissions(self, *args, **kwargs):
@@ -282,7 +286,8 @@ class EEPROMMarlinPlugin(
                 "repo": "OctoPrint-EEPROM-Marlin",
                 "current": self._plugin_version,
                 # Pre-releases are offered only on the pre-release channel; its key must
-                # differ from the stable branch, or OctoPrint treats the channel as stable.
+                # differ from the stable branch, or OctoPrint treats the channel as
+                # stable.
                 "stable_branch": {
                     "name": "Stable",
                     "branch": "master",
@@ -296,7 +301,7 @@ class EEPROMMarlinPlugin(
                     }
                 ],
                 # update method: pip
-                "pip": "https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/archive/{target_version}.zip",
+                "pip": "https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/archive/{target_version}.zip",  # noqa: E501
             }
         }
 
@@ -321,9 +326,13 @@ def __plugin_load__():
     __plugin_hooks__ = {
         "octoprint.plugin.softwareupdate.check_config": plugin.get_update_information,
         "octoprint.comm.protocol.firmware.info": plugin.comm_protocol_firmware_info,
-        "octoprint.comm.protocol.firmware.capabilities": plugin.comm_protocol_firmware_cap,
+        "octoprint.comm.protocol.firmware.capabilities": (
+            plugin.comm_protocol_firmware_cap
+        ),
         "octoprint.comm.protocol.gcode.received": plugin.comm_protocol_gcode_received,
         "octoprint.comm.protocol.gcode.sending": plugin.comm_protocol_gcode_sending,
-        "octoprint.comm.protocol.atcommand.sending": plugin.comm_protocol_atcommand_sending,
+        "octoprint.comm.protocol.atcommand.sending": (
+            plugin.comm_protocol_atcommand_sending
+        ),
         "octoprint.access.permissions": plugin.get_additional_permissions,
     }

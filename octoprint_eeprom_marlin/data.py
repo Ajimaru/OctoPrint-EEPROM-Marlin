@@ -16,8 +16,9 @@ def N_(text):
     return text
 
 
-# This defines the data structure used in both the frontend and the backend. Must be kept in sync with
-# the observables in the viewmodel. UI will update automatically from this structure using the Jinja templates.
+# This defines the data structure used in both the frontend and the backend. Must be kept
+# in sync with the observables in the viewmodel. UI will update automatically from this
+# structure using the Jinja templates.
 # JAVASCRIPT OBSERVABLES MUST ALSO BE UPDATED
 # float1: 1 decimal place number input
 # float2: 2 decimal place number input
@@ -577,12 +578,13 @@ class EEPROMData:
                 # Pop the switch key from params (don’t include it as a value param)
                 switch_value = data["params"].pop(switch_letter, None)
 
-                # --- Generic handling for switch formatting ---
-                # If the switch has no numeric value (e.g. just "X" or "Y"), treat it as a plain flag
+                # --- Generic handling for switch formatting --- If the switch has no
+                # numeric value (e.g. just "X" or "Y"), treat it as a plain flag
                 if switch_value is None or isinstance(switch_value, bool):
                     switch_key = switch_letter
                 else:
-                    # Only append the numeric part if it's actually numeric (for I1, T0, etc.)
+                    # Only append the numeric part if it's actually numeric (for I1, T0,
+                    # etc.)
                     try:
                         float(switch_value)
                         switch_key = f"{switch_letter}{switch_value}"
@@ -594,7 +596,8 @@ class EEPROMData:
 
                 # Optional: debug logging for visibility
                 self.plugin._logger.debug(
-                    f"Parsed switch '{switch_key}' for {data['command']}: {data['params']}"
+                    f"Parsed switch '{switch_key}' for {data['command']}: "
+                    f"{data['params']}"
                 )
 
         else:

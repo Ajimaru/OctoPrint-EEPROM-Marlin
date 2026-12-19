@@ -118,10 +118,11 @@ class Parser:
                 if re.search(rf"(?<!\w){sw}(?!\d)", line):
                     parameters[sw] = 1
 
-                # If the parser accidentally produced an indexed key like "X1" and we are in
-                # switchesNotIndexed mode, move that value to "X"
+                # If the parser accidentally produced an indexed key like "X1" and we are
+                # in switchesNotIndexed mode, move that value to "X"
                 if switches_not_indexed:
-                    # look for e.g. "X1" / "Y1" keys that might have been created elsewhere
+                    # look for e.g. "X1" / "Y1" keys that might have been created
+                    # elsewhere
                     for suffix in ("1", "0"):
                         keyed = f"{sw}{suffix}"
                         if keyed in parameters:

@@ -180,7 +180,7 @@ class DataTestCase(unittest.TestCase):
             echo:; Filament runout sensor:
             echo:  M412 S0
             ok P63 B31
-            """
+            """  # noqa: E501 - verbatim Marlin output
 
         plugin = mock.Mock()  # mocks the logger that's used in data
         eeprom_parser = parser.Parser(plugin)
