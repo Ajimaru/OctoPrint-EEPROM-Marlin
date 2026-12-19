@@ -1,3 +1,5 @@
+"""Parse Marlin EEPROM and statistics responses from the printer."""
+
 import copy
 
 """
@@ -31,6 +33,8 @@ regex_stats = {
 
 
 class Parser:
+    """Parse printer responses into EEPROM data and statistics."""
+
     def __init__(self, logger):
         self._logger = logger
 
@@ -137,10 +141,12 @@ class Parser:
 
     @staticmethod
     def is_marlin(name):
+        """Return whether the firmware name identifies Marlin."""
         return "marlin" in name.lower()
 
     @staticmethod
     def parse_stats_line(line):
+        """Parse an M78 statistics line into a dict of values."""
         # Run all the regexes against the line to grab the params
         stats = {}
         for key, regex in regex_stats.items():

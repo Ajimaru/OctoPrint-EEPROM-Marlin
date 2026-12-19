@@ -1,3 +1,5 @@
+"""Contributors to the plugin, listed in the plugin settings."""
+
 __license__ = "GNU Affero General Public License http://www.gnu.org/licenses/agpl.html"
 __copyright__ = (
     "Copyright (C) 2020 Charlie Powell - Released under terms of the AGPLv3 License"
@@ -22,6 +24,7 @@ CONTRIBUTORS = [
 
 
 def export_contributors():
+    """Return the contributor list with profile URLs for the templates."""
     return _export_urls(CONTRIBUTORS)
 
 

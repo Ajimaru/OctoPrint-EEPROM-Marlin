@@ -174,6 +174,14 @@ class BackupHandler:
         return data
 
     def delete_backup(self, name):
+        """Delete a backup file and its metadata entry.
+
+        Args:
+            name: Backup name.
+
+        Raises:
+            BackupMissingError: The backup file does not exist.
+        """
         backup_path = self._get_backup_filename(name)
         if not os.path.exists(backup_path):
             raise BackupMissingError(
@@ -281,6 +289,8 @@ class BackupHandler:
 
 
 class MetaData:
+    """Index of the stored backups, saved as metadata file in the plugin folder."""
+
     def __init__(self, path, metadata, plugin_folder):
         self.path = path
         self.folder = plugin_folder
