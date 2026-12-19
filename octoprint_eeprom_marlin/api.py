@@ -1,3 +1,5 @@
+"""Simple API of the EEPROM editor: load, save, reset, backups and restore."""
+
 __license__ = "GNU Affero General Public License http://www.gnu.org/licenses/agpl.html"
 __copyright__ = (
     "Copyright (C) 2020 Charlie Powell - Released under terms of the AGPLv3 License"
@@ -21,6 +23,8 @@ CMD_UPLOAD_RESTORE = "upload_restore"
 
 
 class API:
+    """Handle the plugin's simple API commands and GET requests."""
+
     def __init__(self, plugin):
         self._settings = plugin._settings  # noqa
         self._logger = plugin._logger  # noqa
@@ -33,6 +37,7 @@ class API:
 
     @staticmethod
     def get_api_commands():
+        """Return the simple API commands and their required parameters."""
         return {
             CMD_LOAD: [],
             CMD_SAVE: ["eeprom_data"],
@@ -44,6 +49,7 @@ class API:
         }
 
     def on_api_command(self, command, data):
+        """Run a simple API command after checking the read or edit permission."""
         if command == CMD_LOAD:
             if not Permissions.PLUGIN_EEPROM_MARLIN_READ.can():
                 # Insufficient rights
@@ -108,6 +114,9 @@ class API:
             return self.reset_eeprom()
 
     def on_api_get(self, request):
+        """Return EEPROM data, firmware info, stats and backups; requires read
+        permission.
+        """
         if not Permissions.PLUGIN_EEPROM_MARLIN_READ.can():
             flask.abort(403)
 
@@ -121,6 +130,12 @@ class API:
         )
 
     def save_eeprom_data(self, new_data):
+        """Store new EEPROM values; if the printer is ready, send changed commands and
+        M500.
+
+        Args:
+            new_data: EEPROM data as list from the UI.
+        """
         old_eeprom = deepcopy(self._eeprom_data.to_dict())
         self._eeprom_data.from_list(new_data)
         new_eeprom = self._eeprom_data.to_dict()
@@ -139,6 +154,9 @@ class API:
                 self._printer.commands("M500")
 
     def reset_eeprom(self):
+        """Reset the EEPROM to firmware defaults, save and reload it, if the printer is
+        ready.
+        """
         if self._printer.is_ready():
             self._logger.info("Resetting EEPROM on API request")
             # Reset, save, load
@@ -147,6 +165,11 @@ class API:
             )
 
     def create_backup(self, name):
+        """Create a backup of the current EEPROM data.
+
+        Args:
+            name: Backup name; generated from the current time if empty.
+        """
         if not name:
             # Custom backup names should be passed, otherwise auto-generate
             name = util.build_backup_name()
@@ -178,6 +201,11 @@ class API:
         return flask.jsonify({"success": success, "error": error})
 
     def restore_backup(self, name):
+        """Send the values of a stored backup to the printer; 409 if it is not ready.
+
+        Args:
+            name: Backup name.
+        """
         if not self._printer.is_ready():
             return flask.abort(409)
 
@@ -204,6 +232,11 @@ class API:
         )
 
     def delete_backup(self, name):
+        """Delete a stored backup.
+
+        Args:
+            name: Backup name.
+        """
         try:
             self._backup_handler.delete_backup(name)
             response = {"success": True}
@@ -225,6 +258,11 @@ class API:
         return flask.jsonify(response)
 
     def upload_restore(self, backup_data):
+        """Validate an uploaded backup and send its values to the printer.
+
+        Args:
+            backup_data: Backup contents as uploaded.
+        """
         if not self._backup_handler._perform_validate(backup_data):
             error = "Backup is not valid, could not restore it"
             self._logger.error(error)

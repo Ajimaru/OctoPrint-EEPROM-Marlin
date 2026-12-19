@@ -1,3 +1,5 @@
+"""Helpers to build backup names and G-code commands from EEPROM data."""
+
 __license__ = "GNU Affero General Public License http://www.gnu.org/licenses/agpl.html"
 __copyright__ = (
     "Copyright (C) 2020 Charlie Powell - Released under terms of the AGPLv3 License"
@@ -8,10 +10,16 @@ from octoprint_eeprom_marlin.data import ALL_DATA_STRUCTURE as DATA
 
 
 def build_backup_name():
+    """Return a backup name with the current date and time."""
     return "eeprom_backup-{}".format(time.strftime("%Y%m%d-%H%M%S"))
 
 
 def construct_command(data, name) -> list:
+    """Build the G-code commands for one EEPROM entry.
+
+    Returns:
+        One command, or one per switch for switched entries.
+    """
     # Check for switched command
     for value in data["params"].values():
         if type(value) is dict:
@@ -70,6 +78,7 @@ def construct_command_switched(data, name) -> list:
 
 
 def backup_json_to_list(eeprom_data):
+    """Convert backup EEPROM data from dict form to the list form used by the API."""
     eeprom_list = []
     for key in eeprom_data.keys():
         eeprom_list.append(

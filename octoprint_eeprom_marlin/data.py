@@ -1,3 +1,5 @@
+"""EEPROM data structure of Marlin and containers for EEPROM values and stats."""
+
 from __future__ import annotations
 
 __license__ = "GNU Affero General Public License http://www.gnu.org/licenses/agpl.html"
@@ -334,6 +336,11 @@ ALL_DATA_STRUCTURE = {
 
 
 def find_name_from_command(command):
+    """Return the data structure key for a G-code command.
+
+    Raises:
+        ValueError: No entry uses the command.
+    """
     for key, data in ALL_DATA_STRUCTURE.items():
         if command == data["command"]:
             return key
@@ -354,15 +361,18 @@ class FirmwareInfo:
     locked: bool = False
 
     def additional_info_from_dict(self, data):
+        """Replace the additional firmware info with the given dict."""
         self.additional = {}
         for key, value in data.items():
             self.additional[key] = value
 
     def add_capabilities(self, caps):
+        """Store reported firmware capabilities."""
         for capability, value in caps.items():
             self.capabilities[capability] = value
 
     def to_dict(self):
+        """Return the firmware info as dict for the UI."""
         # For sending to UI
         return asdict(self)
 
@@ -382,6 +392,7 @@ class IndividualData:
             self.params[param]["value"] = None
 
     def params_from_dict(self, data):
+        """Store parameter values from a dict, creating missing parameters."""
         for key, value in data.items():
             if value is not None:
                 if key not in self.params:
@@ -389,6 +400,7 @@ class IndividualData:
                 self.params[key]["value"] = value
 
     def params_to_dict(self):
+        """Return the parameter values as dict for the UI."""
         # Ready to send to the UI
         params = {}
         for param, data in self.params.items():
@@ -402,6 +414,7 @@ class IndividualData:
         return params
 
     def generate_command(self):
+        """Return the G-code command that sets the stored parameter values."""
         command = self.command
         for param, data in self.params.items():
             if data["value"] is None:
@@ -442,10 +455,16 @@ class MultipleData:
             self.data[param]["value"] = None
 
     def data_for_switch(self, switch):
+        """Return the data stored for a switch (axis or stepper index), or None."""
         if switch in self.switches:
             return self.data[switch]
 
     def set_data_for_switch(self, switch, data):
+        """Store values for a switch such as an axis or stepper index.
+
+        Raises:
+            ValueError: The switch is unknown.
+        """
         if switch[0] not in self.switches:
             raise ValueError("unknown switch")
 
@@ -466,6 +485,7 @@ class MultipleData:
         self.data[switch].params_from_dict(data)
 
     def set_data_no_switch(self, data):
+        """Store values that come without a switch."""
         if not data:
             return
 
@@ -478,9 +498,11 @@ class MultipleData:
                 self.data[key]["value"] = value
 
     def is_switch_valid(self, switch):
+        """Return whether the switch letter belongs to this command."""
         return switch[0] in self.switches
 
     def params_to_dict(self):
+        """Return the values of all switches as dict for the UI."""
         params = {}
         for key, value in self.data.items():
             if key[0] in self.switches:
@@ -556,6 +578,7 @@ class EEPROMData:
             data_class.params_from_dict(data["params"])
 
     def from_parser(self, data):
+        """Store a parsed EEPROM line in the matching data container."""
         try:
             data_class = getattr(self, data["name"])
         except AttributeError:
@@ -604,6 +627,7 @@ class EEPROMData:
             data_class.params_from_dict(data["params"])
 
     def to_dict(self):
+        """Return all EEPROM values as dict for the UI."""
         # Wraps all the data up to send it to the UI
         result = {}
         for key, data in ALL_DATA_STRUCTURE.items():
@@ -613,6 +637,7 @@ class EEPROMData:
         return result
 
     def to_list(self):
+        """Return all EEPROM values as list of name, command and params."""
         result = []
         for key, data in ALL_DATA_STRUCTURE.items():
             params = getattr(self, key).params_to_dict()
@@ -622,13 +647,17 @@ class EEPROMData:
 
 
 class FirmwareStats:
+    """Print statistics reported by the firmware (M78)."""
+
     def __init__(self):
         self.stats = copy.deepcopy(blank_stats)
 
     def update_stats(self, new_stats):
+        """Merge new statistics into the stored ones."""
         self.stats = dict_merge(self.stats, new_stats)
 
     def get_stats(self):
+        """Return the stored statistics."""
         return self.stats
 
 
