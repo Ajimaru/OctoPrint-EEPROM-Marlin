@@ -80,11 +80,14 @@ class EEPROMMarlinPlugin(
         version.
         """
         # OctoPrint 1.5.0+ bundles FontAwesome 5, earlier versions do not
-        css_assets = ["css/eeprom_marlin.css"]
+        css_assets = ["css/eeprom_marlin.css", "css/settings_help.css"]
         if is_octoprint_compatible("<1.5.0"):
             css_assets += ["css/fontawesome5_stripped.css"]
 
-        return {"js": ["js/eeprom_marlin.js"], "css": css_assets}
+        return {
+            "js": ["js/eeprom_marlin.js", "js/settings_help.js"],
+            "css": css_assets,
+        }
 
     def get_template_configs(self):
         """Register the EEPROM editor tab template."""

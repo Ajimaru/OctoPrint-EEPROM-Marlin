@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: i18n@octoprint.org\n"
-"POT-Creation-Date: 2026-12-26 11:13+0100\n"
+"POT-Creation-Date: 2026-12-26 12:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -432,11 +432,11 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:9
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:15
 msgid "Version"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:15
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:21
 msgid "Use M503"
 msgstr ""
 
@@ -444,11 +444,11 @@ msgstr ""
 msgid "If disabled, the plugin will fall back on M501."
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:28
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:32
 msgid "Use custom backup names"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:35
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:32
 msgid ""
 "If enabled, a popup box will be shown to allow you to name the backup. "
 "Otherwise auto-generated."
@@ -458,21 +458,21 @@ msgstr ""
 msgid "Enable viewing printer stats (M78)"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:48
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:41
 msgid ""
 "If enabled, the plugin will collect the printer statistics from the M78 "
 "command to display in the info tab."
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:56
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:53
 msgid "View Contributors"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:62
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:59
 msgid "Marlin EEPROM Editor, based on the plugin by"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:63
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:60
 msgid "Release Notes"
 msgstr ""
 
