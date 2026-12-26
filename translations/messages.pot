@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: i18n@octoprint.org\n"
-"POT-Creation-Date: 2026-12-26 12:22+0100\n"
+"POT-Creation-Date: 2026-12-26 13:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -436,35 +436,48 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:21
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:20
+msgid "Printer"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:22
 msgid "Use M503"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:21
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:22
 msgid "If disabled, the plugin will fall back on M501."
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:32
-msgid "Use custom backup names"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:32
-msgid ""
-"If enabled, a popup box will be shown to allow you to name the backup. "
-"Otherwise auto-generated."
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:41
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:31
 msgid "Enable viewing printer stats (M78)"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:41
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:31
 msgid ""
 "If enabled, the plugin will collect the printer statistics from the M78 "
 "command to display in the info tab."
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:53
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:39
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:39
+msgid "Backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:41
+msgid "Use custom backup names"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:41
+msgid ""
+"If enabled, a popup box will be shown to allow you to name the backup. "
+"Otherwise auto-generated."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:51
+msgid "About"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:54
 msgid "View Contributors"
 msgstr ""
 
@@ -486,10 +499,6 @@ msgstr ""
 
 #: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:25
 msgid "Save"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:39
-msgid "Backup"
 msgstr ""
 
 #: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:73

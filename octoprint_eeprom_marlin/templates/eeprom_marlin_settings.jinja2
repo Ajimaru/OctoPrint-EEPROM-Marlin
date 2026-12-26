@@ -17,6 +17,7 @@
     <hr>
 
     <form class="form-horizontal" onsubmit="return false;">
+        <h5 class="eeprom_marlin_section">{{ _("Printer") }}</h5>
         <div class="control-group">
             <label for="eeprom_m503" class="control-label">{{ _("Use M503") }}{{ help(_("If disabled, the plugin will fall back on M501.")) }}</label>
             <div class="controls">
@@ -24,17 +25,6 @@
                        type="checkbox"
                        class="inline"
                        data-bind="checked: settings.plugins.eeprom_marlin.use_m503">
-            </div>
-
-        </div>
-        <br>
-        <div class="control-group">
-            <label for="backup_name" class="control-label">{{ _("Use custom backup names") }}{{ help(_("If enabled, a popup box will be shown to allow you to name the backup. Otherwise auto-generated.")) }}</label>
-            <div class="controls">
-                <input id="backup_name"
-                       type="checkbox"
-                       class="inline"
-                       data-bind="checked: settings.plugins.eeprom_marlin.custom_name">
             </div>
         </div>
         <div class="control-group">
@@ -46,15 +36,25 @@
                        data-bind="checked: settings.plugins.eeprom_marlin.m78">
             </div>
         </div>
+        <h5 class="eeprom_marlin_section">{{ _("Backup") }}</h5>
+        <div class="control-group">
+            <label for="backup_name" class="control-label">{{ _("Use custom backup names") }}{{ help(_("If enabled, a popup box will be shown to allow you to name the backup. Otherwise auto-generated.")) }}</label>
+            <div class="controls">
+                <input id="backup_name"
+                       type="checkbox"
+                       class="inline"
+                       data-bind="checked: settings.plugins.eeprom_marlin.custom_name">
+            </div>
+        </div>
     </form>
 
+    <h5 class="eeprom_marlin_section">{{ _("About") }}</h5>
     <button class="btn btn-primary"
             data-toggle="modal"
             data-target="#EEPROMContributorModal">{{ _("View Contributors") }}</button>
 
     <!-- Footer -->
-    <div>
-        <hr>
+    <div style="margin-top: 10px">
         <p>
             {{ _("Marlin EEPROM Editor, based on the plugin by") }} <a href="https://github.com/cp2004" target="_blank">Charlie Powell</a> | <i class="fa fa-tag text-success"></i> <a href="https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/releases"
                                                                                                                                                                                        target="_blank">{{ _("Release Notes") }}</a>
