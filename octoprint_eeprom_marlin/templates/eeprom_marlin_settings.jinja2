@@ -1,5 +1,14 @@
 {% autoescape true %}
-    <h4>{{ _("Marlin EEPROM Editor") }}</h4>
+    <h2 style="font-size: 26px">
+        <img src="{{ url_for('plugin.eeprom_marlin.static', filename='img/eeprom_marlin.svg') }}"
+             alt=""
+             style="width: auto;
+                    height: 32px;
+                    vertical-align: calc(0.36em - 16px)">
+        Marlin EEPROM Editor
+        <small style="font-size: 12px">{{ _("Version") }}: {{ plugin_eeprom_marlin_version }}</small>
+    </h2>
+    <hr>
 
     <form class="form-horizontal" onsubmit="return false;">
         <div class="control-group">
@@ -50,8 +59,8 @@
     <div>
         <hr>
         <p>
-            {{ _("Marlin EEPROM Editor, based on the plugin by") }} <a href="https://github.com/cp2004" target="_blank">Charlie Powell</a> | <i class="fa fa-tag text-success"></i> {{ _("Version") }} {{ plugin_eeprom_marlin_version }} - <a href="https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/releases"
-                                                                                                                                                                                                                                               target="_blank">{{ _("Release Notes") }}</a>
+            {{ _("Marlin EEPROM Editor, based on the plugin by") }} <a href="https://github.com/cp2004" target="_blank">Charlie Powell</a> | <i class="fa fa-tag text-success"></i> <a href="https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/releases"
+                                                                                                                                                                                       target="_blank">{{ _("Release Notes") }}</a>
         </p>
     </div>
     <!-- Contributor modal -->
