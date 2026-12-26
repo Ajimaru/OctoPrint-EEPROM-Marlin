@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Marlin EEPROM Editor plugin icon">
+  <title>Marlin EEPROM Editor</title>
+  <defs>
+    <radialGradient id="bg-grad" cx="30%" cy="70%" r="85%">
+      <stop offset="0%" stop-color="#161c23"/>
+      <stop offset="55%" stop-color="#080a0d"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+
+    <radialGradient id="core-glow" gradientUnits="userSpaceOnUse" cx="26" cy="30" r="24">
+      <stop offset="0%" stop-color="#6fb7ff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6fb7ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Black backdrop -->
+  <rect x="0" y="0" width="64" height="64" rx="13" fill="url(#bg-grad)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="12.25" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+  <circle cx="26" cy="30" r="24" fill="url(#core-glow)"/>
+
+  <!-- EEPROM chip -->
+  <g filter="url(#soft-glow)">
+    <g fill="#3a8dff" fill-opacity="0.85">
+      <rect x="3.4" y="15.7" width="4.6" height="2.6" rx="0.8"/>
+      <rect x="3.4" y="21.7" width="4.6" height="2.6" rx="0.8"/>
+      <rect x="3.4" y="27.7" width="4.6" height="2.6" rx="0.8"/>
+      <rect x="3.4" y="33.7" width="4.6" height="2.6" rx="0.8"/>
+      <rect x="36" y="15.7" width="4.6" height="2.6" rx="0.8"/>
+      <rect x="36" y="21.7" width="4.6" height="2.6" rx="0.8"/>
+      <rect x="36" y="27.7" width="4.6" height="2.6" rx="0.8"/>
+      <rect x="36" y="33.7" width="4.6" height="2.6" rx="0.8"/>
+    </g>
+    <rect x="8" y="12" width="28" height="28" rx="3.5" fill="#101b27" stroke="#cfe4ff" stroke-opacity="0.45" stroke-width="1.5"/>
+    <circle cx="12.5" cy="16.5" r="1.5" fill="#6fb7ff"/>
+
+    <!-- Memory cells: set bits filled, cleared bits outlined -->
+    <g fill="#6fb7ff" fill-opacity="0.9">
+      <rect x="12" y="20.2" width="3.8" height="3.8" rx="0.8"/>
+      <rect x="22.8" y="20.2" width="3.8" height="3.8" rx="0.8"/>
+      <rect x="28.2" y="20.2" width="3.8" height="3.8" rx="0.8"/>
+      <rect x="17.4" y="25.6" width="3.8" height="3.8" rx="0.8"/>
+      <rect x="22.8" y="25.6" width="3.8" height="3.8" rx="0.8"/>
+      <rect x="12" y="31" width="3.8" height="3.8" rx="0.8"/>
+      <rect x="17.4" y="31" width="3.8" height="3.8" rx="0.8"/>
+      <rect x="28.2" y="31" width="3.8" height="3.8" rx="0.8"/>
+    </g>
+    <g fill="none" stroke="#cfe4ff" stroke-opacity="0.35" stroke-width="0.8">
+      <rect x="17.8" y="20.6" width="3" height="3" rx="0.6"/>
+      <rect x="12.4" y="26" width="3" height="3" rx="0.6"/>
+      <rect x="28.6" y="26" width="3" height="3" rx="0.6"/>
+      <rect x="23.2" y="31.4" width="3" height="3" rx="0.6"/>
+    </g>
+  </g>
+
+  <!-- Pencil: editing the stored values -->
+  <g transform="translate(36 44) rotate(-45)">
+    <polygon points="0,0 7,-3 28,-3 28,3 7,3" fill="none" stroke="#05070a" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="0,0 7,-3 7,3" fill="#f3d2a2"/>
+    <polygon points="0,0 2.6,-1.1 2.6,1.1" fill="#cfe4ff"/>
+    <rect x="7" y="-3" width="15" height="6" fill="#ffb347"/>
+    <rect x="7" y="-0.6" width="15" height="1.2" fill="#e0902a" fill-opacity="0.7"/>
+    <rect x="22" y="-3" width="2.6" height="6" fill="#cfe4ff"/>
+    <rect x="24.6" y="-3" width="3.4" height="6" rx="1.2" fill="#ff7a66"/>
+  </g>
+</svg>

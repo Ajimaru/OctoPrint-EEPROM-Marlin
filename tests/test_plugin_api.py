@@ -171,7 +171,7 @@ def test_debug_at_commands_start_collection(plugin):
 
 
 def test_ui_registration(plugin):
-    assert plugin.get_assets()["js"] == ["js/eeprom_marlin.js"]
+    assert plugin.get_assets()["js"] == ["js/eeprom_marlin.js", "js/settings_help.js"]
     assert "css/eeprom_marlin.css" in plugin.get_assets()["css"]
     assert [c["type"] for c in plugin.get_template_configs()] == ["tab", "settings"]
     assert plugin.is_template_autoescaped() is True
