@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: i18n@octoprint.org\n"
-"POT-Creation-Date: 2026-12-26 13:54+0100\n"
+"POT-Creation-Date: 2026-12-26 15:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -410,82 +410,113 @@ msgstr ""
 msgid "Restored %(name)s"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/contributors.jinja2:4
-msgid "Contributors!"
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:15
+msgid "Version"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/contributors.jinja2:7
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:23
+msgid "Settings"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:27
+msgid "Info"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:32
+msgid "Printer"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:34
+msgid "Use M503"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:34
+msgid "If disabled, the plugin will fall back on M501."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:43
+msgid "Enable viewing printer stats (M78)"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:43
+msgid ""
+"If enabled, the plugin will collect the printer statistics from the M78 "
+"command to display in the info tab."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:51
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:39
+msgid "Backup"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:53
+msgid "Use custom backup names"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:53
+msgid ""
+"If enabled, a popup box will be shown to allow you to name the backup. "
+"Otherwise auto-generated."
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:63
+msgid "Documentation"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:68
+msgid "Configuration"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:69
+msgid "what each setting does"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:74
+msgid "User Guide"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:75
+msgid "how to use the plugin"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:78
+msgid "About this fork"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:79
+msgid "This plugin builds on the work of its original maintainers:"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:82
+msgid "Forked from"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:87
+msgid "Based on"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:92
+msgid "Original"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:95
+msgid "Contributors"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:96
 msgid ""
 "These wonderful people have helped out in development of this plugin. "
 "Whether it's fixing bugs, improvements to the code, or new features, all "
 "are useful!"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/contributors.jinja2:8
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:108
 msgid ""
 "Want to see your name here? Get involved over on the repo. Any help is "
 "always appreciated!"
 msgstr ""
 
-#: octoprint_eeprom_marlin/templates/contributors.jinja2:23
-#: octoprint_eeprom_marlin/templates/snippets/upload_modal.jinja2:38
-msgid "Close"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:15
-msgid "Version"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:20
-msgid "Printer"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:22
-msgid "Use M503"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:22
-msgid "If disabled, the plugin will fall back on M501."
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:31
-msgid "Enable viewing printer stats (M78)"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:31
-msgid ""
-"If enabled, the plugin will collect the printer statistics from the M78 "
-"command to display in the info tab."
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:39
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_tab.jinja2:39
-msgid "Backup"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:41
-msgid "Use custom backup names"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:41
-msgid ""
-"If enabled, a popup box will be shown to allow you to name the backup. "
-"Otherwise auto-generated."
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:51
-msgid "About"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:54
-msgid "View Contributors"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:59
-msgid "Marlin EEPROM Editor, based on the plugin by"
-msgstr ""
-
-#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:60
+#: octoprint_eeprom_marlin/templates/eeprom_marlin_settings.jinja2:112
 msgid "Release Notes"
 msgstr ""
 
@@ -646,6 +677,10 @@ msgstr ""
 
 #: octoprint_eeprom_marlin/templates/snippets/upload_modal.jinja2:23
 msgid "Select File"
+msgstr ""
+
+#: octoprint_eeprom_marlin/templates/snippets/upload_modal.jinja2:38
+msgid "Close"
 msgstr ""
 
 #: octoprint_eeprom_marlin/templates/snippets/upload_modal.jinja2:40

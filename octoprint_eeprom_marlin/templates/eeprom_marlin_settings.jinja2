@@ -17,49 +17,101 @@
     <hr>
 
     <form class="form-horizontal" onsubmit="return false;">
-        <h5 class="eeprom_marlin_section">{{ _("Printer") }}</h5>
-        <div class="control-group">
-            <label for="eeprom_m503" class="control-label">{{ _("Use M503") }}{{ help(_("If disabled, the plugin will fall back on M501.")) }}</label>
-            <div class="controls">
-                <input id="eeprom_m503"
-                       type="checkbox"
-                       class="inline"
-                       data-bind="checked: settings.plugins.eeprom_marlin.use_m503">
+        <ul class="nav nav-tabs" id="eeprom_marlin_settings_tabs">
+            <li class="active">
+                <a href="#eeprom_marlin_settings_tab_settings"
+                   data-toggle="tab">{{ _("Settings") }}</a>
+            </li>
+            <li>
+                <a href="#eeprom_marlin_settings_tab_info"
+                   data-toggle="tab">{{ _("Info") }}</a>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane active" id="eeprom_marlin_settings_tab_settings">
+                <h5 class="eeprom_marlin_section">{{ _("Printer") }}</h5>
+                <div class="control-group">
+                    <label for="eeprom_m503" class="control-label">{{ _("Use M503") }}{{ help(_("If disabled, the plugin will fall back on M501.")) }}</label>
+                    <div class="controls">
+                        <input id="eeprom_m503"
+                               type="checkbox"
+                               class="inline"
+                               data-bind="checked: settings.plugins.eeprom_marlin.use_m503">
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="enable_m78" class="control-label">{{ _("Enable viewing printer stats (M78)") }}{{ help(_("If enabled, the plugin will collect the printer statistics from the M78 command to display in the info tab.")) }}</label>
+                    <div class="controls">
+                        <input id="enable_m78"
+                               type="checkbox"
+                               class="inline"
+                               data-bind="checked: settings.plugins.eeprom_marlin.m78">
+                    </div>
+                </div>
+                <h5 class="eeprom_marlin_section">{{ _("Backup") }}</h5>
+                <div class="control-group">
+                    <label for="backup_name" class="control-label">{{ _("Use custom backup names") }}{{ help(_("If enabled, a popup box will be shown to allow you to name the backup. Otherwise auto-generated.")) }}</label>
+                    <div class="controls">
+                        <input id="backup_name"
+                               type="checkbox"
+                               class="inline"
+                               data-bind="checked: settings.plugins.eeprom_marlin.custom_name">
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="control-group">
-            <label for="enable_m78" class="control-label">{{ _("Enable viewing printer stats (M78)") }}{{ help(_("If enabled, the plugin will collect the printer statistics from the M78 command to display in the info tab.")) }}</label>
-            <div class="controls">
-                <input id="enable_m78"
-                       type="checkbox"
-                       class="inline"
-                       data-bind="checked: settings.plugins.eeprom_marlin.m78">
-            </div>
-        </div>
-        <h5 class="eeprom_marlin_section">{{ _("Backup") }}</h5>
-        <div class="control-group">
-            <label for="backup_name" class="control-label">{{ _("Use custom backup names") }}{{ help(_("If enabled, a popup box will be shown to allow you to name the backup. Otherwise auto-generated.")) }}</label>
-            <div class="controls">
-                <input id="backup_name"
-                       type="checkbox"
-                       class="inline"
-                       data-bind="checked: settings.plugins.eeprom_marlin.custom_name">
+            <div class="tab-pane" id="eeprom_marlin_settings_tab_info">
+                <h5 class="eeprom_marlin_section">{{ _("Documentation") }}</h5>
+                <ul>
+                    <li>
+                        <a href="https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/wiki/Configuration"
+                           target="_blank"
+                           rel="noopener noreferrer">{{ _("Configuration") }}</a>:
+                        {{ _("what each setting does") }}
+                    </li>
+                    <li>
+                        <a href="https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/wiki/User-Guide"
+                           target="_blank"
+                           rel="noopener noreferrer">{{ _("User Guide") }}</a>:
+                        {{ _("how to use the plugin") }}
+                    </li>
+                </ul>
+                <h5 class="eeprom_marlin_section">{{ _("About this fork") }}</h5>
+                <p>{{ _("This plugin builds on the work of its original maintainers:") }}</p>
+                <ul>
+                    <li>
+                        {{ _("Forked from") }}: <a href="https://github.com/ttotty/OctoPrint-EEPROM-Marlin"
+                                                   target="_blank"
+                                                   rel="noopener noreferrer">OctoPrint-EEPROM-Marlin</a> – <strong>Totti</strong>
+                    </li>
+                    <li>
+                        {{ _("Based on") }}: <a href="https://github.com/cp2004/OctoPrint-EEPROM-Marlin"
+                                                target="_blank"
+                                                rel="noopener noreferrer">OctoPrint-EEPROM-Marlin</a> – <strong>Charlie Powell</strong>
+                    </li>
+                    <li>
+                        {{ _("Original") }}: <strong>Anderson Silva</strong>
+                    </li>
+                </ul>
+                <h5 class="eeprom_marlin_section">{{ _("Contributors") }}</h5>
+                <p>{{ _("These wonderful people have helped out in development of this plugin. Whether it's fixing bugs, improvements to the code, or new features, all are useful!") }}</p>
+                <ul>
+                    {% for contributor in plugin_eeprom_marlin_CONTRIBUTORS %}
+                        {% if contributor["url"] %}
+                            <li><a href="{{ contributor["url"] }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">{{ contributor["name"] }}</a></li>
+                        {% else %}
+                            <li>{{ contributor["name"] }}</li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+                <p>{{ _("Want to see your name here? Get involved over on the repo. Any help is always appreciated!") }}</p>
+                <p>
+                    <i class="fa fa-tag text-success"></i> <a href="https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/releases"
+                                                              target="_blank"
+                                                              rel="noopener noreferrer">{{ _("Release Notes") }}</a>
+                </p>
             </div>
         </div>
     </form>
-
-    <h5 class="eeprom_marlin_section">{{ _("About") }}</h5>
-    <button class="btn btn-primary"
-            data-toggle="modal"
-            data-target="#EEPROMContributorModal">{{ _("View Contributors") }}</button>
-
-    <!-- Footer -->
-    <div style="margin-top: 10px">
-        <p>
-            {{ _("Marlin EEPROM Editor, based on the plugin by") }} <a href="https://github.com/cp2004" target="_blank">Charlie Powell</a> | <i class="fa fa-tag text-success"></i> <a href="https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin/releases"
-                                                                                                                                                                                       target="_blank">{{ _("Release Notes") }}</a>
-        </p>
-    </div>
-    <!-- Contributor modal -->
-    {% include "contributors.jinja2" %}
 {% endautoescape %}

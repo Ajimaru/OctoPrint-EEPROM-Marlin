@@ -5,6 +5,9 @@
 The settings are under **OctoPrint Settings → Marlin EEPROM Editor**. They take effect the next
 time the EEPROM is loaded.
 
+The options are on the **Settings** tab. The **Info** tab links to this wiki and the release
+notes and names the original maintainers and contributors.
+
 <img src="../assets/img/settings.png" width="640" alt="Marlin EEPROM Editor settings">
 
 ## Settings
