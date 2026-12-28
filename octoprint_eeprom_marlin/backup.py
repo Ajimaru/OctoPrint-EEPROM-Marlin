@@ -239,7 +239,8 @@ class BackupHandler:
 
     def _scan_backup_folder(self):
         """
-        Reads every backup in the folder once and collects its metadata
+        Reads every backup in the folder once and collects its metadata. Files that are
+        not a valid backup are left alone and skipped.
         :return: list: name & time of each valid backup
         """
         backups = []
@@ -247,11 +248,23 @@ class BackupHandler:
         _path, _dirnames, filenames = next(
             os.walk(os.path.join(self._data_folder, BACKUPS_PATH))
         )
-        for file in filenames:
-            name, _ext = os.path.splitext(file)
-            data = self.read_backup(name)
-            if self._perform_validate(data):
-                backups.append({"name": data["name"], "time": data["time"]})
+        for file in sorted(filenames):
+            name, ext = os.path.splitext(file)
+            if ext != ".json":
+                continue
+
+            try:
+                data = self.read_backup(name)
+            except (BackupMissingError, OSError, ValueError) as e:
+                # ValueError: no valid JSON or no valid text
+                self._logger.warning(f"Skipping unreadable backup {file}: {e}")
+                continue
+
+            if not self._perform_validate(data):
+                self._logger.warning(f"Skipping {file}, it is not a valid backup")
+                continue
+
+            backups.append({"name": data["name"], "time": data["time"]})
 
         return backups
 

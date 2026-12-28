@@ -98,6 +98,65 @@ def test_rebuilding_the_metadata_reads_each_backup_once(plugin):
     ]
 
 
+def write_backup_file(plugin, filename, content):
+    path = os.path.join(plugin.folder, backup.BACKUPS_PATH, filename)
+    with open(path, "wb") as f:
+        f.write(content)
+
+
+@pytest.mark.parametrize(
+    "content",
+    [b"", b"{not json", b"\xff\xfe", b"[]", b"null", b'{"name": "broken"}'],
+)
+def test_broken_backups_are_skipped_when_rebuilding(plugin, content):
+    handler = backup.BackupHandler(plugin)
+    handler.create_backup("kept", EEPROM, backup_time="t1")
+    write_backup_file(plugin, "broken.json", content)
+    os.remove(metadata_path(plugin))
+
+    rebuilt = backup.BackupHandler(plugin)
+
+    assert rebuilt.get_backups() == [{"name": "kept", "time": "t1"}]
+    (message,) = plugin._logger.warning.call_args.args
+    assert "broken.json" in message
+    path = os.path.join(plugin.folder, backup.BACKUPS_PATH, "broken.json")
+    with open(path, "rb") as f:
+        assert f.read() == content
+
+
+@pytest.mark.parametrize(
+    "filename", ["notes.txt", "kept.json.bak", "kept.txt", ".hidden"]
+)
+def test_other_files_are_ignored_when_rebuilding(plugin, filename):
+    handler = backup.BackupHandler(plugin)
+    handler.create_backup("kept", EEPROM, backup_time="t1")
+    write_backup_file(plugin, filename, b"no backup")
+    os.remove(metadata_path(plugin))
+
+    rebuilt = backup.BackupHandler(plugin)
+
+    assert rebuilt.get_backups() == [{"name": "kept", "time": "t1"}]
+    plugin._logger.warning.assert_not_called()
+
+
+def test_unreadable_backup_is_skipped_when_rebuilding(plugin):
+    handler = backup.BackupHandler(plugin)
+    handler.create_backup("a", EEPROM, backup_time="t1")
+    handler.create_backup("b", EEPROM, backup_time="t2")
+    handler.create_backup("c", EEPROM, backup_time="t3")
+    read_backup = handler.read_backup
+
+    def read(name):
+        if name == "b":
+            raise PermissionError("not allowed")
+        return read_backup(name)
+
+    with mock.patch.object(handler, "read_backup", side_effect=read):
+        backups = handler.get_backups(scan=True)
+
+    assert backups == [{"name": "a", "time": "t1"}, {"name": "c", "time": "t3"}]
+
+
 def test_backup_contents_are_validated(plugin):
     handler = backup.BackupHandler(plugin)
     handler.create_backup("valid", EEPROM)
