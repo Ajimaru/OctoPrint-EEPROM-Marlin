@@ -233,7 +233,8 @@ class BackupHandler:
             data["name"]
             data["data"]
             return True
-        except KeyError:
+        except (KeyError, TypeError):
+            # TypeError: valid JSON, but not an object
             return False
 
     def _scan_backup_folder(self):

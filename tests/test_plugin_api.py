@@ -401,8 +401,9 @@ def test_upload_restore(plugin, app, allowed):
     assert plugin._printer.sent[-1] == "M500"
 
 
-def test_upload_restore_rejects_invalid_data(plugin, app, allowed):
-    response = plugin.on_api_command("upload_restore", {"data": {"nonsense": 1}})
+@pytest.mark.parametrize("data", [{"nonsense": 1}, [], ["version"], "text", 1, None])
+def test_upload_restore_rejects_invalid_data(plugin, app, allowed, data):
+    response = plugin.on_api_command("upload_restore", {"data": data})
 
     assert body(response) == {
         "success": False,
