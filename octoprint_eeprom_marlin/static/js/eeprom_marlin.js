@@ -731,61 +731,52 @@ function stableSort(array, comparator) {
 
 const KNOWN_CAPABILITIES = {
     /*
-     * These are known capabililties, retrieved from the Marlin source (11/21) and some docs links found.
+     * Capabilities that Marlin reports, from Marlin/src/gcode/host/M115.cpp (12/2026).
+     * Prefer a G-code or feature page. Link to an option in the settings reference only
+     * if no such page covers it: Marlin has moved the pages of its options before.
      */
-    "PAREN_COMMENTS":
-        "https://marlinfw.org/docs/configuration/configuration.html#cnc-g-code-options",
-    // "QUOTED_STRINGS": "",
-    "SERIAL_XON_XOFF":
-        "https://marlinfw.org/docs/configuration/configuration.html#host-receive-buffer",
-    "BINARY_FILE_TRANSFER":
-        "https://marlinfw.org/docs/configuration/configuration.html#binary-file-transfer",
-    "EEPROM": "https://marlinfw.org/docs/configuration/configuration.html#eeprom",
-    "VOLUMETRIC":
-        "https://marlinfw.org/docs/configuration/configuration.html#volumetric-mode-default",
-    "AUTOREPORT_POS": "https://marlinfw.org/docs/gcode/M154.html",
-    "AUTOREPORT_TEMP":
-        "https://marlinfw.org/docs/configuration/configuration.html#temperature-auto-report",
-    // "PROGRESS": "",  // Seems to have no options associated
-    "PRINT_JOB": "https://marlinfw.org/docs/gcode/M075.html",
-    "AUTOLEVEL": "https://marlinfw.org/docs/features/auto_bed_leveling.html",
-    "RUNOUT":
-        "https://marlinfw.org/docs/configuration/configuration.html#filament-runout-sensor",
-    "Z_PROBE": "https://marlinfw.org/docs/features/auto_bed_leveling.html",
-    "LEVELING_DATA": "https://marlinfw.org/docs/gcode/M420.html",
-    "BUILD_PERCENT":
-        "https://marlinfw.org/docs/configuration/configuration.html#set-print-progress",
-    "SOFTWARE_POWER":
-        "https://marlinfw.org/docs/configuration/configuration.html#power-supply",
-    "TOGGLE_LIGHTS":
-        "https://marlinfw.org/docs/configuration/configuration.html#case-light",
-    "CASE_LIGHT_BRIGHTNESS":
-        "https://marlinfw.org/docs/configuration/configuration.html#case-light",
-    "EMERGENCY_PARSER":
-        "https://marlinfw.org/docs/configuration/configuration.html#emergency-parser",
-    "HOST_ACTION_COMMANDS":
-        "https://marlinfw.org/docs/configuration/configuration.html#host-action-commands",
-    "PROMPT-SUPPORT":
-        "https://marlinfw.org/docs/configuration/configuration.html#host-action-commands",
-    "SDCARD": "https://marlinfw.org/docs/configuration/configuration.html#sd-card",
-    "REPEAT": "https://marlinfw.org/docs/gcode/M808.html",
-    "SD_WRITE":
-        "https://marlinfw.org/docs/configuration/configuration.html#sd-card-support",
-    "AUTOREPORT_SD_STATUS":
-        "https://marlinfw.org/docs/configuration/configuration.html#auto-report-sd-status",
-    "LONG_FILENAME":
-        "https://marlinfw.org/docs/configuration/configuration.html#long-filenames",
-    "THERMAL_PROTECTION":
-        "https://marlinfw.org/docs/configuration/configuration.html#safety",
-    "MOTION_MODES":
-        "https://marlinfw.org/docs/configuration/configuration.html#cnc-g-code-options",
-    "ARCS": "https://marlinfw.org/docs/configuration/configuration.html#g2/g3-arc-support",
-    "BABYSTEPPING":
-        "https://marlinfw.org/docs/configuration/configuration.html#babystepping",
-    "CHAMBER_TEMPERATURE":
-        "https://marlinfw.org/docs/configuration/configuration.html#heated-chamber",
-    "COOLER_TEMPERATURE": "https://marlinfw.org/docs/gcode/M143.html"
-    // "MEATPACK": "",
+    PAREN_COMMENTS: "https://marlinfw.org/docs/settings/gcode.html#PAREN_COMMENTS",
+    QUOTED_STRINGS: "https://marlinfw.org/docs/settings/gcode.html#GCODE_QUOTED_STRINGS",
+    SERIAL_XON_XOFF: "https://marlinfw.org/docs/settings/serial.html#SERIAL_XON_XOFF",
+    BINARY_FILE_TRANSFER: "https://marlinfw.org/docs/gcode/M028.html",
+    EEPROM: "https://marlinfw.org/docs/features/eeprom.html",
+    VOLUMETRIC: "https://marlinfw.org/docs/gcode/M200.html",
+    AUTOREPORT_POS: "https://marlinfw.org/docs/gcode/M154.html",
+    AUTOREPORT_TEMP: "https://marlinfw.org/docs/gcode/M155.html",
+    // No page for PROGRESS, Marlin always reports it as unsupported.
+    PRINT_JOB: "https://marlinfw.org/docs/gcode/M075.html",
+    AUTOLEVEL: "https://marlinfw.org/docs/features/auto_bed_leveling.html",
+    RUNOUT: "https://marlinfw.org/docs/gcode/M412.html",
+    Z_PROBE: "https://marlinfw.org/docs/features/auto_bed_leveling.html",
+    LEVELING_DATA: "https://marlinfw.org/docs/gcode/M420.html",
+    BUILD_PERCENT: "https://marlinfw.org/docs/gcode/M073.html",
+    SOFTWARE_POWER: "https://marlinfw.org/docs/gcode/M080.html",
+    TOGGLE_LIGHTS: "https://marlinfw.org/docs/gcode/M355.html",
+    CASE_LIGHT_BRIGHTNESS: "https://marlinfw.org/docs/gcode/M355.html",
+    SPINDLE: "https://marlinfw.org/docs/features/laser_spindle.html",
+    LASER: "https://marlinfw.org/docs/features/laser_spindle.html",
+    EMERGENCY_PARSER: "https://marlinfw.org/docs/settings/serial.html#EMERGENCY_PARSER",
+    HOST_ACTION_COMMANDS:
+        "https://marlinfw.org/docs/settings/host.html#HOST_ACTION_COMMANDS",
+    PROMPT_SUPPORT: "https://marlinfw.org/docs/gcode/M876.html",
+    SDCARD: "https://marlinfw.org/docs/features/media_printing.html",
+    MULTI_VOLUME: "https://marlinfw.org/docs/settings/lcd.html#MULTI_VOLUME",
+    REPEAT: "https://marlinfw.org/docs/gcode/M808.html",
+    SD_WRITE: "https://marlinfw.org/docs/gcode/M028.html",
+    AUTOREPORT_SD_STATUS: "https://marlinfw.org/docs/gcode/M027.html",
+    LONG_FILENAME: "https://marlinfw.org/docs/gcode/M033.html",
+    LFN_WRITE: "https://marlinfw.org/docs/settings/lcd.html#LONG_FILENAME_WRITE_SUPPORT",
+    CUSTOM_FIRMWARE_UPLOAD: "https://marlinfw.org/docs/gcode/M020.html",
+    EXTENDED_M20: "https://marlinfw.org/docs/gcode/M020.html",
+    THERMAL_PROTECTION: "https://marlinfw.org/docs/features/thermal_protection.html",
+    MOTION_MODES: "https://marlinfw.org/docs/settings/gcode.html#GCODE_MOTION_MODES",
+    ARCS: "https://marlinfw.org/docs/gcode/G002-G003.html",
+    BABYSTEPPING: "https://marlinfw.org/docs/gcode/M290.html",
+    EP_BABYSTEP: "https://marlinfw.org/docs/settings/baby_stepping.html#EP_BABYSTEPPING",
+    CHAMBER_TEMPERATURE: "https://marlinfw.org/docs/gcode/M141.html",
+    COOLER_TEMPERATURE: "https://marlinfw.org/docs/gcode/M143.html",
+    MEATPACK: "https://marlinfw.org/docs/settings/gcode.html#MEATPACK_ON_SERIAL_PORT_1",
+    CONFIG_EXPORT: "https://marlinfw.org/docs/gcode/M503.html"
 };
 
 /**

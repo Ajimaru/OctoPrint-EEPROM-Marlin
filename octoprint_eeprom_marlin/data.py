@@ -363,10 +363,16 @@ class FirmwareInfo:
     locked: bool = False
 
     def additional_info_from_dict(self, data):
-        """Replace the additional firmware info with the given dict."""
-        self.additional = {}
-        for key, value in data.items():
-            self.additional[key] = value
+        """Replace the additional firmware info, sorted and without the capabilities.
+
+        OctoPrint 2 repeats the capabilities as ``Cap:<name>``, the UI has a table for
+        them. Its API sorts the names but messages to the UI do not, so sort them here.
+        """
+        self.additional = {
+            key: value
+            for key, value in sorted(data.items())
+            if not key.startswith("Cap:")
+        }
 
     def add_capabilities(self, caps):
         """Store reported firmware capabilities."""
