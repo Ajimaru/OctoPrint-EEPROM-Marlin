@@ -129,6 +129,28 @@ def test_firmware_capabilities_are_recorded(plugin):
     assert plugin._firmware_info.to_dict()["capabilities"] == {"EEPROM": True}
 
 
+def test_firmware_details_leave_out_the_capabilities(plugin):
+    # OctoPrint 2 repeats the capabilities here, OctoPrint 1 does not.
+    details = {"PROTOCOL_VERSION": "1.0", "MACHINE_TYPE": "Ender"}
+    repeated = {"Cap:EEPROM": "1", "Cap:AUTOLEVEL": "0"}
+
+    plugin.comm_protocol_firmware_info(None, "Marlin 2.1.2", details)
+    assert plugin._firmware_info.to_dict()["additional"] == details
+
+    plugin.comm_protocol_firmware_info(None, "Marlin 2.1.2", {**details, **repeated})
+    assert plugin._firmware_info.to_dict()["additional"] == details
+
+
+def test_firmware_details_keep_one_order(plugin):
+    # The API sorts the names, a message to the UI keeps the order of the dict.
+    details = {"SOURCE_CODE_URL": "example.com", "PROTOCOL_VERSION": "1.0", "UUID": "0"}
+
+    plugin.comm_protocol_firmware_info(None, "Marlin 2.1.2", details)
+
+    additional = plugin._firmware_info.to_dict()["additional"]
+    assert list(additional) == ["PROTOCOL_VERSION", "SOURCE_CODE_URL", "UUID"]
+
+
 def test_eeprom_response_is_parsed_and_sent_to_the_ui(plugin):
     load_eeprom(plugin)
 
