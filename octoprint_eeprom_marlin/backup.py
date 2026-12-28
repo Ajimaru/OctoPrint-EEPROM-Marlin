@@ -106,20 +106,12 @@ class BackupHandler:
             return self.metadata.backups
 
         else:
-            # Performance intensive scanning of the folder & regenerating metadata
+            # This reads *every* backup to find its time, so it only runs when the
+            # metadata file is missing or invalid
             backups = self._scan_backup_folder()
-            meta = []
-            for backup in backups:
-                # This reads *every* backup to find it's time So it is not ever going to
-                # be called, unless the metadata file goes missing
-                backup_data = self.read_backup(backup)
-                name = backup_data["name"]
-                time = backup_data["time"]
-                meta.append({"name": name, "time": time})
-
             self.metadata = MetaData(
                 self._metadata_file_path,
-                {"version": METDATA_VERSION, "backups": meta},
+                {"version": METDATA_VERSION, "backups": backups},
                 self._data_folder,
             )
             return self.metadata.backups
@@ -228,15 +220,13 @@ class BackupHandler:
         except KeyError:
             return False
 
-    def validate_backup(self, name):
-        """
-        This does some basic checking that required items such as name, date & version
-        exist :return: bool: if the backup is valid
-        """
-        return self._perform_validate(self.read_backup(name))
-
     @staticmethod
     def _perform_validate(data):
+        """
+        Basic check that the required items such as name, date & version exist
+        :param data: contents of a backup
+        :return: bool: if the backup is valid
+        """
         try:
             data["version"]
             data["time"]
@@ -248,25 +238,21 @@ class BackupHandler:
 
     def _scan_backup_folder(self):
         """
-        Looks for all files in the directory, and sees if they look valid
-        :return:
+        Reads every backup in the folder once and collects its metadata
+        :return: list: name & time of each valid backup
         """
-        files = []
-        for _path, _dirnames, filenames in os.walk(
-            os.path.join(self._data_folder, BACKUPS_PATH)
-        ):
-            valids = []
-            for file in filenames:
-                # TODO optimise performance here - this may make the backup be read twice
-                name, _ext = os.path.splitext(file)
-                if self.validate_backup(name):
-                    valids.append(name)
+        backups = []
+        # Only the folder itself, not its subfolders
+        _path, _dirnames, filenames = next(
+            os.walk(os.path.join(self._data_folder, BACKUPS_PATH))
+        )
+        for file in filenames:
+            name, _ext = os.path.splitext(file)
+            data = self.read_backup(name)
+            if self._perform_validate(data):
+                backups.append({"name": data["name"], "time": data["time"]})
 
-            files.extend(valids)
-            # Only walk one level
-            break
-
-        return files
+        return backups
 
     def test_backup_path(self):
         """

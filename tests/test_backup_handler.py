@@ -83,12 +83,27 @@ def test_unreadable_metadata_is_logged_and_raised(plugin):
     plugin._logger.error.assert_called_with("Unknown error reading metadata")
 
 
-def test_validate_backup(plugin):
+def test_rebuilding_the_metadata_reads_each_backup_once(plugin):
+    handler = backup.BackupHandler(plugin)
+    handler.create_backup("a", EEPROM, backup_time="t1")
+    handler.create_backup("b", EEPROM, backup_time="t2")
+
+    with mock.patch.object(handler, "read_backup", wraps=handler.read_backup) as read:
+        backups = handler.get_backups(scan=True)
+
+    assert sorted(call.args[0] for call in read.call_args_list) == ["a", "b"]
+    assert sorted(backups, key=lambda b: b["name"]) == [
+        {"name": "a", "time": "t1"},
+        {"name": "b", "time": "t2"},
+    ]
+
+
+def test_backup_contents_are_validated(plugin):
     handler = backup.BackupHandler(plugin)
     handler.create_backup("valid", EEPROM)
 
-    assert handler.validate_backup("valid") is True
-    assert backup.BackupHandler._perform_validate({"name": "x"}) is False
+    assert handler._perform_validate(handler.read_backup("valid")) is True
+    assert handler._perform_validate({"name": "x"}) is False
 
 
 def test_delete_error_is_logged_and_raised(plugin):
