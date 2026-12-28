@@ -32,6 +32,12 @@ def metadata_path(plugin):
     return os.path.join(plugin.folder, backup.METADATA_FILENAME)
 
 
+def write_backup_file(plugin, filename, content):
+    path = os.path.join(plugin.folder, backup.BACKUPS_PATH, filename)
+    with open(path, "wb") as f:
+        f.write(content)
+
+
 def test_restart_reads_the_metadata_from_disk(plugin):
     first = backup.BackupHandler(plugin)
     first.create_backup("one", EEPROM, backup_time="2024-01-01 10:00:00")
@@ -47,18 +53,31 @@ def test_restart_reads_the_metadata_from_disk(plugin):
 
 @pytest.mark.parametrize(
     "content",
-    [{"version": 1}, {"backups": []}, {"version": 1, "backups": "not a list"}],
+    [
+        b'{"version": 1}',
+        b'{"backups": []}',
+        b'{"version": 1, "backups": "not a list"}',
+        b'{"version": 1, "backu',
+        b"",
+        b"\xff\xfe",
+        b"[]",
+        b"null",
+    ],
 )
 def test_invalid_metadata_is_rebuilt_from_the_folder(plugin, content):
     handler = backup.BackupHandler(plugin)
     handler.create_backup("kept", EEPROM, backup_time="2024-02-02 12:00:00")
-    with open(metadata_path(plugin), "w", encoding="utf-8") as f:
-        json.dump(content, f)
+    write_backup_file(plugin, "broken.json", b"")
+    with open(metadata_path(plugin), "wb") as f:
+        f.write(content)
 
     rebuilt = backup.BackupHandler(plugin)
 
-    assert rebuilt.get_backups() == [{"name": "kept", "time": "2024-02-02 12:00:00"}]
-    plugin._logger.warning.assert_called_with("Metadata was invalid, re-creating")
+    expected = [{"name": "kept", "time": "2024-02-02 12:00:00"}]
+    assert rebuilt.get_backups() == expected
+    plugin._logger.warning.assert_any_call("Metadata was invalid, re-creating")
+    with open(metadata_path(plugin), encoding="utf-8") as f:
+        assert json.load(f) == {"version": 1, "backups": expected}
 
 
 def test_missing_metadata_is_rebuilt_from_the_folder(plugin):
@@ -72,13 +91,13 @@ def test_missing_metadata_is_rebuilt_from_the_folder(plugin):
     assert sorted(b["name"] for b in rebuilt.get_backups()) == ["a", "b"]
 
 
-def test_unreadable_metadata_is_logged_and_raised(plugin):
-    backup.BackupHandler(plugin)
-    with open(metadata_path(plugin), "w", encoding="utf-8") as f:
-        f.write("{not json")
+def test_metadata_without_read_permission_is_logged_and_raised(plugin):
+    handler = backup.BackupHandler(plugin)
+    handler.create_backup("kept", EEPROM)
 
-    with pytest.raises(json.JSONDecodeError):
-        backup.BackupHandler(plugin)
+    with mock.patch("builtins.open", side_effect=PermissionError("not allowed")):
+        with pytest.raises(PermissionError):
+            backup.BackupHandler(plugin)
 
     plugin._logger.error.assert_called_with("Unknown error reading metadata")
 
@@ -96,12 +115,6 @@ def test_rebuilding_the_metadata_reads_each_backup_once(plugin):
         {"name": "a", "time": "t1"},
         {"name": "b", "time": "t2"},
     ]
-
-
-def write_backup_file(plugin, filename, content):
-    path = os.path.join(plugin.folder, backup.BACKUPS_PATH, filename)
-    with open(path, "wb") as f:
-        f.write(content)
 
 
 @pytest.mark.parametrize(

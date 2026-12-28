@@ -94,7 +94,14 @@ class BackupHandler:
                 )
 
             with open(self._metadata_file_path) as metadata:
-                data = json.load(metadata)
+                try:
+                    data = json.load(metadata)
+                except ValueError as e:
+                    # Half written, empty or no valid text. Only an index is lost, the
+                    # backups themselves hold everything needed to rebuild it.
+                    raise MetadataInvalidError(
+                        f"Unreadable metadata file at {self._metadata_file_path}"
+                    ) from e
                 if not self._validate_metadata(data):
                     raise MetadataInvalidError(
                         f"Invalid metadata file at {self._metadata_file_path}"
@@ -217,7 +224,8 @@ class BackupHandler:
                 return True
             else:
                 return False
-        except KeyError:
+        except (KeyError, TypeError):
+            # TypeError: valid JSON, but not an object
             return False
 
     @staticmethod
