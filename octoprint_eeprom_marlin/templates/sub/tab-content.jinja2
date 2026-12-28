@@ -18,7 +18,7 @@
                 <p data-bind="text: key"></p>
                 <hr>
                 {% for key, value in plugin_eeprom_marlin_DATA_STRUCTURE[id].params.items() %}
-                    {{ field.switched_field(key, value) }}
+                    {{ field.switched_field(id ~ "-" ~ switch, key, value) }}
                 {% endfor %}
                 <!-- /ko -->
             {% endfor %}

@@ -94,7 +94,14 @@ class BackupHandler:
                 )
 
             with open(self._metadata_file_path) as metadata:
-                data = json.load(metadata)
+                try:
+                    data = json.load(metadata)
+                except ValueError as e:
+                    # Half written, empty or no valid text. Only an index is lost, the
+                    # backups themselves hold everything needed to rebuild it.
+                    raise MetadataInvalidError(
+                        f"Unreadable metadata file at {self._metadata_file_path}"
+                    ) from e
                 if not self._validate_metadata(data):
                     raise MetadataInvalidError(
                         f"Invalid metadata file at {self._metadata_file_path}"
@@ -106,20 +113,12 @@ class BackupHandler:
             return self.metadata.backups
 
         else:
-            # Performance intensive scanning of the folder & regenerating metadata
+            # This reads *every* backup to find its time, so it only runs when the
+            # metadata file is missing or invalid
             backups = self._scan_backup_folder()
-            meta = []
-            for backup in backups:
-                # This reads *every* backup to find it's time So it is not ever going to
-                # be called, unless the metadata file goes missing
-                backup_data = self.read_backup(backup)
-                name = backup_data["name"]
-                time = backup_data["time"]
-                meta.append({"name": name, "time": time})
-
             self.metadata = MetaData(
                 self._metadata_file_path,
-                {"version": METDATA_VERSION, "backups": meta},
+                {"version": METDATA_VERSION, "backups": backups},
                 self._data_folder,
             )
             return self.metadata.backups
@@ -225,48 +224,59 @@ class BackupHandler:
                 return True
             else:
                 return False
-        except KeyError:
+        except (KeyError, TypeError):
+            # TypeError: valid JSON, but not an object
             return False
-
-    def validate_backup(self, name):
-        """
-        This does some basic checking that required items such as name, date & version
-        exist :return: bool: if the backup is valid
-        """
-        return self._perform_validate(self.read_backup(name))
 
     @staticmethod
     def _perform_validate(data):
+        """
+        Basic check that the required items such as name, date & version exist
+        :param data: contents of a backup
+        :return: bool: if the backup is valid
+        """
         try:
             data["version"]
             data["time"]
             data["name"]
             data["data"]
             return True
-        except KeyError:
+        except (KeyError, TypeError):
+            # TypeError: valid JSON, but not an object
             return False
 
     def _scan_backup_folder(self):
         """
-        Looks for all files in the directory, and sees if they look valid
-        :return:
+        Reads every backup in the folder once and collects its metadata. Files that are
+        not a valid backup are left alone and skipped.
+        :return: list: name & time of each valid backup
         """
-        files = []
-        for _path, _dirnames, filenames in os.walk(
-            os.path.join(self._data_folder, BACKUPS_PATH)
-        ):
-            valids = []
-            for file in filenames:
-                # TODO optimise performance here - this may make the backup be read twice
-                name, _ext = os.path.splitext(file)
-                if self.validate_backup(name):
-                    valids.append(name)
+        backups = []
+        # Only the folder itself, not its subfolders
+        _path, _dirnames, filenames = next(
+            os.walk(os.path.join(self._data_folder, BACKUPS_PATH))
+        )
+        for file in sorted(filenames):
+            name, ext = os.path.splitext(file)
+            if ext != ".json":
+                continue
 
-            files.extend(valids)
-            # Only walk one level
-            break
+            try:
+                data = self.read_backup(name)
+            except (BackupMissingError, OSError, ValueError) as e:
+                # ValueError: no valid JSON or no valid text
+                self._logger.warning(f"Skipping unreadable backup {file}: {e}")
+                continue
 
-        return files
+            if not self._perform_validate(data):
+                self._logger.warning(f"Skipping {file}, it is not a valid backup")
+                continue
+
+            # Backups are read by file name, which differs from data["name"] once the file
+            # was renamed
+            backups.append({"name": name, "time": data["time"]})
+
+        return backups
 
     def test_backup_path(self):
         """
