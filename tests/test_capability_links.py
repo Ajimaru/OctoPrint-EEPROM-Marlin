@@ -28,3 +28,9 @@ def test_links_open_the_page_of_their_topic():
 
     assert links
     assert [url for url in links.values() if not DOCS_PAGE.fullmatch(url)] == []
+
+
+def test_names_match_the_spelling_of_the_firmware():
+    names = capability_links().keys()
+
+    assert [name for name in names if not re.fullmatch(r"[A-Z0-9_]+", name)] == []
