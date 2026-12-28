@@ -14,6 +14,20 @@ DOCS_PAGE = re.compile(
     r"(#[A-Z0-9_]+)?"
 )
 
+# Capability report of a Marlin 2.1.2.1 printer.
+REPORTED = """
+    SERIAL_XON_XOFF BINARY_FILE_TRANSFER EEPROM VOLUMETRIC AUTOREPORT_POS
+    AUTOREPORT_TEMP PROGRESS PRINT_JOB AUTOLEVEL RUNOUT Z_PROBE LEVELING_DATA
+    BUILD_PERCENT SOFTWARE_POWER TOGGLE_LIGHTS CASE_LIGHT_BRIGHTNESS EMERGENCY_PARSER
+    HOST_ACTION_COMMANDS PROMPT_SUPPORT SDCARD MULTI_VOLUME REPEAT SD_WRITE
+    AUTOREPORT_SD_STATUS LONG_FILENAME LFN_WRITE CUSTOM_FIRMWARE_UPLOAD EXTENDED_M20
+    THERMAL_PROTECTION MOTION_MODES ARCS BABYSTEPPING CHAMBER_TEMPERATURE
+    COOLER_TEMPERATURE MEATPACK CONFIG_EXPORT
+""".split()
+
+# Reported by some builds only.
+OPTIONAL = ["PAREN_COMMENTS", "QUOTED_STRINGS", "SPINDLE", "LASER", "EP_BABYSTEP"]
+
 
 def capability_links():
     """Read the list from the script. Prettier decides whether the names are quoted."""
@@ -34,3 +48,11 @@ def test_names_match_the_spelling_of_the_firmware():
     names = capability_links().keys()
 
     assert [name for name in names if not re.fullmatch(r"[A-Z0-9_]+", name)] == []
+
+
+def test_reported_capabilities_have_a_link():
+    links = capability_links()
+
+    # Marlin always reports PROGRESS as unsupported and has no page about it.
+    assert [name for name in REPORTED if name not in links] == ["PROGRESS"]
+    assert [name for name in OPTIONAL if name not in links] == []
