@@ -264,7 +264,9 @@ class BackupHandler:
                 self._logger.warning(f"Skipping {file}, it is not a valid backup")
                 continue
 
-            backups.append({"name": data["name"], "time": data["time"]})
+            # Backups are read by file name, which differs from data["name"] once the file
+            # was renamed
+            backups.append({"name": name, "time": data["time"]})
 
         return backups
 

@@ -157,6 +157,21 @@ def test_unreadable_backup_is_skipped_when_rebuilding(plugin):
     assert backups == [{"name": "a", "time": "t1"}, {"name": "c", "time": "t3"}]
 
 
+def test_renamed_backups_are_listed_under_their_file_name(plugin):
+    handler = backup.BackupHandler(plugin)
+    handler.create_backup("old", EEPROM, backup_time="t1")
+    folder = os.path.join(plugin.folder, backup.BACKUPS_PATH)
+    os.rename(os.path.join(folder, "old.json"), os.path.join(folder, "new.json"))
+    os.remove(metadata_path(plugin))
+
+    rebuilt = backup.BackupHandler(plugin)
+
+    assert rebuilt.get_backups() == [{"name": "new", "time": "t1"}]
+    assert rebuilt.read_backup("new")["data"] == EEPROM
+    rebuilt.delete_backup("new")
+    assert rebuilt.get_backups() == []
+
+
 def test_backup_contents_are_validated(plugin):
     handler = backup.BackupHandler(plugin)
     handler.create_backup("valid", EEPROM)
