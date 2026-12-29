@@ -21,7 +21,7 @@ from octoprint.util.version import is_octoprint_compatible
 
 from octoprint_eeprom_marlin import api, backup, contributors, data, parser, settings
 
-# Version lives in setup.py; read it back from the package metadata.
+# Version lives in pyproject.toml; read it back from the package metadata.
 try:
     __version__ = _pkg_version("Marlin-EEPROM-editor")
 except PackageNotFoundError:
@@ -359,7 +359,7 @@ __plugin_description__ = """
     Makes it possible to change the EEPROM values of Marlin Firmware through OctoPrint.
     """
 __plugin_author__ = "Ajimaru, based on work of Totti, Charlie Powell and Anderson Silva"
-__plugin_license__ = "AGPLv3"
+__plugin_license__ = "AGPL-3.0-or-later"
 __plugin_url__ = "https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin"
 __plugin_pythoncompat__ = ">=3.9,<3.16"
 __plugin_version__ = __version__
