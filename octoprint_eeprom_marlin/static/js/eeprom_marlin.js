@@ -439,17 +439,7 @@ $(function () {
 
         /** Switch between the editor and the backup list. */
         self.toggle_backup = function () {
-            if ($("#eeprom_tab_backup").hasClass("in")) {
-                // backup open, close it
-                $("#eeprom_tab_data").collapse("show");
-                $("#eeprom_tab_backup").collapse("hide");
-                self.backup_open(false);
-            } else {
-                // backup closed, open it
-                $("#eeprom_tab_data").collapse("hide");
-                $("#eeprom_tab_backup").collapse("show");
-                self.backup_open(true);
-            }
+            self.backup_open(!self.backup_open());
         };
 
         /**

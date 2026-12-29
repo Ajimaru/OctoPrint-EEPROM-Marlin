@@ -115,3 +115,13 @@ test("a failed restore leaves the editor alone", () => {
     assert.equal(model.unsaved(), true);
     assert.equal(notices[0].type, "error");
 });
+
+test("every click switches between the editor and the backups", () => {
+    const {model} = build();
+    const seen = [1, 2, 3, 4].map(() => {
+        model.toggle_backup();
+        return model.backup_open();
+    });
+
+    assert.deepEqual(seen, [true, false, true, false]);
+});
