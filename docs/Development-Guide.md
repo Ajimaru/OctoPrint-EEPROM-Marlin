@@ -11,7 +11,7 @@ git clone https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin.git
 cd OctoPrint-EEPROM-Marlin
 python -m venv .venv && source .venv/bin/activate
 pip install "OctoPrint>=1.11" pytest pre-commit
-pip install --no-build-isolation -e .   # setup.py needs OctoPrint's setuptools
+pip install -e .
 pre-commit install
 
 pytest
@@ -137,7 +137,7 @@ English and German are included; the interface follows OctoPrint's language sett
 
 ## Releases
 
-The version is set statically in `setup.py`. Pushing a tag that matches it runs `release.yaml`,
+The version lives only in `pyproject.toml`. Pushing a tag that matches it runs `release.yaml`,
 which builds wheel, sdist and the plugin zip and creates a draft release; publish it by hand.
 Tags with `a`, `b`, `rc` or `dev` become pre-releases.
 

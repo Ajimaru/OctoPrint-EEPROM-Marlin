@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Installed versions carry this name; changing it would leave the old package behind.
+name = "Marlin-EEPROM-editor"
+version = "4.1.0"
+description = "Makes it possible to change the EEPROM values of Marlin Firmware through OctoPrint."
+authors = [
+    {name = "Ajimaru", email = "ajimaru_gdr@pm.me"}
+]
+readme = {file = "README.md", content-type = "text/markdown"}
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE.txt"]
+
+requires-python = ">=3.9,<3.16"
+
+# Any additional requirements besides OctoPrint should be listed here.
+# Never list OctoPrint itself: pip could then change the host's OctoPrint.
+dependencies = []
+
+[project.entry-points."octoprint.plugin"]
+eeprom_marlin = "octoprint_eeprom_marlin"
+
+[project.urls]
+Homepage = "https://github.com/Ajimaru/OctoPrint-EEPROM-Marlin"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = [
+    "octoprint_eeprom_marlin",
+    "octoprint_eeprom_marlin.*",
+]
