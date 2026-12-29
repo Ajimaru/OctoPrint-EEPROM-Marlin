@@ -48,8 +48,7 @@
         </div>
     </div>
     <div id="eeprom_tab_data"
-         class="collapse in"
-         data-bind="visible: !initialLoad() && info.is_marlin() && info.name().length > 0">
+         data-bind="visible: !backup_open() && !initialLoad() && info.is_marlin() && info.name().length > 0">
         <div class="row-fluid">
             <div class="span3">{% include "sub/tab-sidebar.jinja2" %}</div>
             <div class="span9 eeprom-content">
@@ -57,7 +56,7 @@
             </div>
         </div>
     </div>
-    <div id="eeprom_tab_backup" class="collapse">
+    <div id="eeprom_tab_backup" data-bind="visible: backup_open()">
         {% include "backup/backup.jinja2" %}
     </div>
     <div id="eeprom_overlays" data-bind="visible: !backup_open()">
