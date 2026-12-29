@@ -560,7 +560,7 @@ $(function () {
                         hide: true,
                         delay: 4000
                     });
-                    self.eeprom_from_json(response.eeprom);
+                    self.eeprom_from_json(response);
                 }
             });
         };
@@ -617,7 +617,7 @@ $(function () {
                             hide: true,
                             delay: 4000
                         });
-                        self.eeprom_from_json(response.eeprom);
+                        self.eeprom_from_json(response);
                     }
                     self.backup_upload_name("");
                     $("#eepromUploadBackupModal").modal("hide");

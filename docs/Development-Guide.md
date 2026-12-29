@@ -53,7 +53,7 @@ hardware: enable the virtual printer, connect to `VIRTUAL` and open the tab.
 | `octoprint_eeprom_marlin/contributors.py`     | Contributor list shown in the settings dialog.                           |
 | `octoprint_eeprom_marlin/static/js/`          | View model of the editor tab.                                            |
 | `octoprint_eeprom_marlin/templates/`          | Tab, settings, overlays (not connected, not Marlin, locked) and backup views. |
-| `tests/`                                      | pytest suite: parser, data model, backups; sample `M503` outputs.        |
+| `tests/`                                      | pytest suite: parser, data model, backups; sample `M503` outputs. `tests/js`: view model, `node --test tests/js/*.test.js`. |
 | `translations/`                               | Babel catalogs (see `translations/README.txt`).                          |
 
 ## Architecture
